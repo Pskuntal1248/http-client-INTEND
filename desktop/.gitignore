@@ -1,0 +1,22 @@
+# Dependencies and generated outputs
+/node_modules/
+/dist/
+/coverage/
+/src-tauri/target/
+/src-tauri/gen/schemas/
+*.tsbuildinfo
+
+# Local environment, credentials and signing material
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local noise
+.DS_Store
+Thumbs.db
+npm-debug.log*
+yarn-debug.log*

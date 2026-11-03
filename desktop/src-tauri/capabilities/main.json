@@ -1,0 +1,1 @@
+{"identifier":"main","description":"Only INTEND's main application window may access the workspace commands.","windows":["main"],"permissions":["core:default"]}

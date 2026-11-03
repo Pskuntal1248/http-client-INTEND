@@ -1,0 +1,43 @@
+# Changelog
+
+All notable changes to Intend.
+
+## v2.0.0 — March 2026
+
+### Native Installers
+
+- `.dmg` for macOS (Apple Silicon + Intel)
+- `.msi` and `.exe` for Windows
+- `.deb` for Debian/Ubuntu
+- `.rpm` for Fedora/RHEL
+
+### Features
+
+- **Stripe-style idempotency** — automatic `Idempotency-Key` + `X-Request-ID` on POST/PUT/PATCH
+- **Response chaining** — capture values from responses, use as `{{variables}}`
+- **File upload support** with `multipart/form-data`
+- **Request history** with search and one-click replay
+- **Streaming response viewer** for payloads &gt; 10 MB
+
+### Engine Improvements
+
+- **Zero-config header engine** — auto-detects `Content-Type`, generates browser-like headers
+- **Template engine** with built-ins: `{{uuid}}`, `{{timestamp}}`, `{{randomEmail}}`, `{{randomInt}}`, `{{randomUser}}`
+- **Environment switcher** (DEV/PROD) with per-environment credentials
+- **SPI plugin architecture** — extend the header engine with custom `HeaderProvider` plugins
+
+### Infrastructure
+
+- GitHub Actions CI/CD with matrix builds (macOS, Windows, Ubuntu)
+- `jpackage`-based native packaging
+- Spring Boot 3.2.2 + JavaFX 21.0.2
+
+---
+
+## v1.0.0 — Initial Release
+
+- Basic GET/POST/PUT/DELETE/PATCH requests
+- JSON response viewer with syntax highlighting
+- API Key, Basic Auth, and Bearer Token authentication
+- Environment variable support
+- Maven wrapper for zero-dependency builds

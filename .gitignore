@@ -1,0 +1,36 @@
+/.application.properties
+/target/
+
+/.classpath
+/.project
+/.settings/
+.idea/
+.vscode/
+*.iml
+
+!.mvn/wrapper/maven-wrapper.jar
+!.mvn/wrapper/maven-wrapper.properties
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Runtime data (stored in ~/.intend/)
+.intend-state.properties
+history.json
+
+# Build artifacts
+*.dmg
+*.msi
+*.exe
+*.deb
+*.rpm
+*.ico
+node_modules/
+.next/
+dist/
+coverage/
+qa-results/
+
+# Temp/scratch files
+message*.txt

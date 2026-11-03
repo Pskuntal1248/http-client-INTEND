@@ -1,0 +1,40 @@
+[package]
+default-run = "intend-desktop"
+name = "intend-desktop"
+version = "3.0.0-dev"
+edition = "2021"
+[lib]
+name = "intend_core"
+path = "src/lib.rs"
+[[bin]]
+name = "intend-desktop"
+path = "src/main.rs"
+required-features = ["desktop"]
+[[bin]]
+name = "intend-dev-gateway"
+path = "src/gateway.rs"
+required-features = ["gateway"]
+[features]
+default = []
+desktop = ["dep:tauri", "dep:tauri-build", "dep:keyring", "dep:tauri-plugin-updater"]
+gateway = ["dep:axum", "dep:tower-http"]
+tauri-plugin-updater = ["dep:tauri-plugin-updater"]
+[build-dependencies]
+tauri-build = { version = "2", optional = true , features = [] }
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json", "stream", "gzip", "deflate", "multipart"] }
+uuid = { version = "1", features = ["v4", "serde"] }
+url = "2"
+futures-util = "0.3"
+tokio-tungstenite = { version = "0.26", features = ["rustls-tls-webpki-roots"] }
+base64 = "0.22"
+tauri = { version = "2", optional = true , features = [] }
+keyring = { version = "3", features = ["apple-native", "windows-native"], optional = true }
+axum = { version = "0.8", optional = true }
+tower-http = { version = "0.6", features = ["cors"], optional = true }
+tauri-plugin-updater = { version = "2", optional = true }
+[dev-dependencies]
+tempfile = "3"

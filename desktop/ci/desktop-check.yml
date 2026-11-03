@@ -1,0 +1,44 @@
+# Copy to .github/workflows/ only after reviewing and approving repository changes.
+# This workflow tests/builds artifacts only. It does not publish releases.
+name: INTEND desktop checks
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: desktop
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: desktop/package-lock.json
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Linux WebView dependencies
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libwebkit2gtk-4.1-dev build-essential libxdo-dev libssl-dev librsvg2-dev libayatana-appindicator3-dev patchelf
+      - name: Apple Silicon Rust target
+        if: runner.os == 'macOS'
+        run: rustup target add aarch64-apple-darwin
+      - run: npm ci
+      - run: npm run check
+      - name: Build Apple Silicon app
+        if: runner.os == 'macOS'
+        run: npm run desktop:build -- --target aarch64-apple-darwin
+      - name: Build other native platforms
+        if: runner.os != 'macOS'
+        run: npm run desktop:build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: INTEND-native-${{ matrix.os }}
+          path: desktop/src-tauri/target/release/bundle/
+          if-no-files-found: error
