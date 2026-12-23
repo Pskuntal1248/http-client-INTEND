@@ -1,0 +1,9 @@
+# 225 private team snapshot acceptance
+
+2026-11-05: 502 Java tests, 163 frontend tests and production build pass. Production-preview loopback fixture `account-team.mjs` passes. Existing separate GitHub repository and Google/GitHub identity fixtures re-run. Real-provider/deployment/native acceptance remains open.
+
+Verified service operations: distinct provider-bound accounts; targeted one-use expiring invitation; wrong-account rejection; editor publish; viewer read/no publish/no member control; outsider no team visibility; expected-revision compare-and-set rejects stale owner write; removed editor immediately denied; last owner removal refused; audit contains metadata, not snapshots; private store restart, malformed-state refusal and exclusive writer lock. Portable named-secret snapshot rejection leaves revision unchanged.
+
+Verified production UI: private team creation, exact outgoing JSON review/checkbox/publish, exact account-ID invitation, incoming JSON review/download, owner removal, readable members/audit, signout removes account controls and leaves local request data unchanged. Actual dark owner-management and light exact-review/download pixels inspected. The member details fold away so exact JSON and approve/download/cancel controls remain reachable. Fixed stale list revision display after reading/publishing. Tests wait for asynchronous results; no transport retry is added.
+
+No external provider/app registration, real recipient, deployment, user-data upload, real message/invitation or money used. Local loopback service is not hosted cloud sync. Snapshots include request/environment workspace data, not full projects/graphs/source/runs/cookies/credentials. No automatic sync or local replacement. Explicit existing import is separate. Store plaintext and bounded; role/consent work does not provide encryption or deleted-copy guarantees. See ACCOUNTS-LOCAL.md.

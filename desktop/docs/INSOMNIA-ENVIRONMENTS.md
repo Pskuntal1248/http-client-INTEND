@@ -1,0 +1,14 @@
+# Reviewed Insomnia v5 environments
+
+Import a v5 collection with environments or a standalone environment export. Flat scalar base data is copied; sub-environments receive a copy of the base with explicit overrides. Base remains selectable. The ordinary complete import JSON review lets you select each request's environment ID before applying. Imported requests default to the base; they do not guess which stage you intend.
+
+Plain {{ _.NAME }} and {{ NAME }} references become {{NAME}} in request URL, body, GraphQL variables and header/query values. No expression engine, tags, filters, nested paths or remote lookups. Environment values themselves must be literal flat scalar data, not templates. Names are identifiers, at most1000keys/65536characters per value,100environments. Nested/private/folder environments and malformed expressions refuse instead of silently dropping data. Existing v4 environment support is not restored by this change.
+
+Sensitive key names and confidentialKeys are marked secret in base and sub-environments, including overridden values. Ordinary saves/exports blank them. Original import files and the local full JSON review may still contain private values. After reload, re-enter or explicitly unlock required secrets before sending; existing engine checks all enabled secret environment variables even if a particular URL does not reference them. No implicit send, script execution, model call or cloud sync.
+
+Local acceptance: file -> full review with stage binding -> apply -> one manual HTTP send verifies stage override in header -> save with secret excluded -> reload preserves request/environment binding -> next manual send refuses missing session secret without wire traffic. Unit tests cover standalone/base/sub/confidential fields and expression/nested/private/folder refusals. Not full Insomnia runtime/import parity or native acceptance. Historical Nov3 19:44 source/test evidence grounds the restored subset.
+
+## Legacy v4 resources
+Legacy exports reconstruct workspace -> base -> one-level sub environment graphs. Each request binds to its own workspace's base, never another workspace's values. A workspace with no environment receives an empty environment if other workspaces do have environments. Environment-only exports work. The full editable review can explicitly bind a request to a sub-environment. Duplicate IDs, missing/dangling request parents, private/deep/cyclic/orphan environments, multiple bases per workspace and folder environment inheritance refuse. Flat scalar/plain-reference limits above still apply; no v4 script/auth/settings/cookie migration. Existing secret reentry rules remain unchanged.
+
+Historical Nov3 20:14 source patch/tests recovered and reused for this graph logic, with dangling-parent and folder-environment refusal added. Current official format reference: https://developer.konghq.com/insomnia/import-export/

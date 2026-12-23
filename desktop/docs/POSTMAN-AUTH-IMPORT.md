@@ -1,0 +1,9 @@
+# Reviewed Postman authentication migration
+
+Import a Postman v2 collection through the ordinary file review. Literal Basic, Bearer and explicit header API-key helpers inherit from collection through nested folders. Request helpers override the nearest ancestor. Explicit noauth removes inheritance. Review the complete JSON before adding or merging. Nothing sends on import.
+
+At most20 unique supported text attributes per helper,65536characters each. Templates, CR/LF/NUL, unknown attributes, unsupported helpers and query API keys are refused, not silently replaced with unauthenticated requests. Header names must be literal valid non-transport field names. A helper conflicting with an enabled explicit auth header refuses the import. Unsupported import rejects before applying any batch.
+
+Imported credentials occupy the existing session-secret fields. Ordinary save/export blanks them; source collection files and local import review still contain their original private data. Reload does not restore credentials from the ordinary workspace. Separate encrypted snapshot remains an explicit opt-in. No script execution, credential retrieval, remote auth discovery, OAuth migration or full Postman runtime parity. Unlike the prior implementation, templated auth requires manual migration rather than silently sending literal unresolved placeholders.
+
+Local acceptance: collection Bearer, folder Basic, request header key and noauth override, review/no automatic send, three explicit fixture HTTP sends with matching auth, save/reload and absence of credentials from saved JSON. Unit tests cover unsupported/malformed/templated/duplicate/query helpers, whole-batch refusal and header conflicts. Historical baseline source: Nov3 16:36 implementation/16:37-22:13 test records. Schema reference: https://schema.postman.com/

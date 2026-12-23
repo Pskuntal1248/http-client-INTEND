@@ -34,3 +34,31 @@ qa-results/
 
 # Temp/scratch files
 message*.txt
+
+# Current local-first desktop and website outputs
+# Dependencies and reproducible output
+**/node_modules/
+**/target/
+**/dist/
+**/.next/
+**/coverage/
+**/*.tsbuildinfo
+
+# Local runtime files and recoverable cleanup archives
+/.local/
+/.local-tmp/
+/*-dev.log
+/*-dev.pid
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+
+# Local credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx

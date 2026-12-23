@@ -20,3 +20,6 @@
 Thumbs.db
 npm-debug.log*
 yarn-debug.log*
+
+# Required Windows source icon (root ignore excludes *.ico)
+!/src-tauri/icons/icon.ico

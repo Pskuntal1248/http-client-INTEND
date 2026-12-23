@@ -1,1 +1,10 @@
-{"identifier":"main","description":"Only INTEND's main application window may access the workspace commands.","windows":["main"],"permissions":["core:default"]}
+{
+  "identifier": "main",
+  "description": "Only INTEND's main application window may access the workspace commands.",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    "core:window:allow-destroy",
+    "core:window:allow-start-dragging"
+  ]
+}

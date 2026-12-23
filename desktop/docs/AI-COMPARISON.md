@@ -1,0 +1,19 @@
+# Compare retained responses with Assistant
+
+Send the same selected request twice yourself. Open History, Compare retained responses, choose the exact completed before/after runs and Compare exact runs offline. This local report omits response values and header values. It shows changed locations,added/removed locations,type changes,array lengths and value-change count. Property names and paths can still be private.
+
+Choose Prepare comparison for Assistant review. Both runs must belong to the selected request. Inclusion is off by default. Read the summary,enable it,select Analyze observed response changes,and approve each exact model payload. The read-only inspect_comparison tool uses a fresh backend computation from the retained run IDs,never client-edited summary. Its result is held in another exact model disclosure review before any continuation. Decline sends no new model call.
+
+Request/environment changes require preparing context again. Project changes discard it. Unknown,expired,active,streaming or other-request runs are refused. Session history can be evicted. Same request ID is not proof of identical destination/environment/auth or wire settings;these are not compared. This compares observed instances,not schema compliance,API compatibility,regression correctness or performance. No automatic Send,save,patch or retry. No full historical pin/destination fingerprint parity claim.
+
+Limits:256KB per body,depth32,20Kvisited nodes,8192-character paths,500changed locations. Oversized comparisons fail without an applicable partial report. Non-JSON bodies compare text equality only. JSON arrays compare by index. No values copied to comparison. Existing exact-payload review still matters because names/paths can be private.
+
+Evidence:211Java/85frontend/build pass;local packaged gateway/UI proves two manualAPI sends,exact IDs,default-offcontext,type/value changes with secret values absent,held model disclosure,approved final fixtureanswer,stale editor refusal. Unit tests prove declined result disclosure makes no continuation call and missing/active/wrongrequest runs refused. Local response-comparison and reviewed AI draft workflows regression-tested. Actualdarkpixels inspected. No real provider/modelquality/native acceptance.
+
+## Pinned execution-configuration identity (101)
+
+Choose Before, then Pin selected before run. This pins the exact retained ID and enables Require matching execution configuration. Comparison refuses differing/unavailable snapshots. Each real start captures a session-salted, memory-only SHA256 fingerprint over the full request, effective folder/environment values and relevant request/environment secrets and response captures. Fingerprint bytes and input values are never exported in the report or model context. It reports sameExecutionConfiguration and sameResolvedDestination booleans instead. The guard is preserved when preparing Assistant context and recomputed before disclosure.
+
+This restores a usable pinned baseline/configuration-bound comparison workflow. It does not establish final wire equality: dynamic template values, cookies, native certificate contents and server state can differ. Raw full request/configuration equality is intentionally conservative, so a request name/notes/test edit can require a fresh pair too. Irrelevant provider secrets do not invalidate it. Baselines are session-only and expire with history. Unchecked mode still permits explicitly labelled cross-configuration comparison.
+
+Actual UI acceptance: same request/config pair -> pin -> guarded comparison -> opt-in -> exact two model-turn reviews -> answer; a changed request configuration is refused. Java units cover unavailable identity, matching/private non-disclosure, changed auth/capture and unrelated provider keys. Native/real provider quality remains unverified.

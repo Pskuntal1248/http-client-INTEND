@@ -1,0 +1,13 @@
+# Reviewed AI request and test drafts
+
+Open Assistant and choose a task. Task selection itself makes no call.
+
+- Generate reviewed assertions: describe the checks, choose request/response context, approve each exact model turn, then open Review proposed patch. Review the current assertions against the proposed list. Applying replaces all assertions in the editor. Nothing runs or saves until separate ordinary actions. Only status/time/body/header/JSON Pointer and equals/contains/exists/lessThan, at most100 entries. No scripts. Expected values/property names may be private and model output may be wrong.
+- Generate a new HTTP request draft: supply the exact literal endpoint and intended method/body. After exact model reviews, open Review new request draft. Edit all fields before adding. This creates one new local editor request in the current collection/environment with no copied auth,headers,params,captures,tests,uploads,cookie/proxy/certificate settings. Original request stays unchanged. Save and Send remain separate. URLs with credentials/query/fragment/templates are refused; add reviewed params later. This is not collection/spec/multiprotocol generation.
+
+Stale source context refuses application. Unknown fields, scripts, unsupported methods/operators, malformed JSON Pointers and oversized drafts are refused. Draft body64Kcharacters,notes10K,name200,assertion expected4096. Model quality and real-provider compatibility are unverified; local fixture tests prove the review/application boundaries, not quality. Java owns orchestration. Existing compatible/native Anthropic streaming and selected MCP review paths remain separate capabilities.
+
+Evidence: 209 Java tests,85 frontend tests and frontend build; actual packaged gateway/UI verifies model review for both turns, current-vs-proposed review, two installed assertion rows,new draft review/refusal of inserted auth field,original preserved,zero request starts/zero saves. Existing model-MCP continuation regression passes. Dark pixels inspected for both review dialogs and preserved original. Native builds/real providers unverified.
+
+## Documentation-only review
+Choose Draft reviewed request documentation. Model output uses notes-only patch proposals;backend and review application both refuse behavior or test fields for this task. Exact model payload reviews still apply. Compare existing notes with the proposed editable text before applying. Nothing sends or saves. Missing response details must remain unknown,not invented. Local fixture proves notes are visible in Request notes after apply,original URL unchanged,zeroAPI starts/saves. A distinct diagnose task is instruction-guided existing inspection,not a claim of autonomous diagnosis or validated repair quality.

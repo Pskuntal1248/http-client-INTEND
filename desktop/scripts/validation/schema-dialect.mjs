@@ -1,0 +1,63 @@
+import { chromium } from 'playwright-core';
+import fs from 'node:fs';
+import { join } from 'node:path';
+const out = process.env.INTEND_TEST_OUTPUT,
+  b = await chromium.launch({
+    executablePath: '/usr/bin/google-chrome-stable',
+    headless: true,
+    args: ['--no-sandbox'],
+  }),
+  p = await b.newPage({ viewport: { width: 1440, height: 1100 } });
+await p.addInitScript(
+  (t) => sessionStorage.setItem('intend-dev-token', t),
+  process.env.INTEND_DEV_TOKEN,
+);
+await p.goto('http://127.0.0.1:1420');
+await p.getByLabel('Request URL').waitFor();
+await p.getByLabel('Request URL').fill('http://127.0.0.1:4320/tuple-fixture');
+await p
+  .locator('.request-options')
+  .getByRole('tab', { name: /^Tests/ })
+  .click();
+await p.getByLabel('Assertion target', { exact: true }).fill('body');
+await p.locator('.assertion-row .intend-select').click();
+await p.getByRole('option', { name: 'schema', exact: true }).click({ force: true });
+await p.getByLabel('Expected schema', { exact: true }).fill(
+  JSON.stringify({
+    $schema: 'http://json-schema.org/draft-07/schema#',
+    items: [{ type: 'string' }, { type: 'integer' }],
+    additionalItems: false,
+  }),
+);
+await p.getByRole('button', { name: 'Send', exact: true }).click();
+await p.waitForFunction(() =>
+  document.querySelector('.response-metrics')?.textContent.includes('complete'),
+);
+await p
+  .locator('.response-options')
+  .getByRole('tab', { name: /^Tests/ })
+  .click();
+if (!(await p.locator('.response-view').textContent()).includes('draft-07/schema'))
+  throw Error('Tuple result absent');
+await p.screenshot({ path: join(out, 'schema-dialect-dark.png') });
+await p.getByLabel('Switch to light theme').click();
+await p.waitForTimeout(1200);
+await p.screenshot({ path: join(out, 'schema-dialect-light.png') });
+await p
+  .getByLabel('Expected schema', { exact: true })
+  .fill('{"$schema":"https://unknown.invalid/schema","type":"array"}');
+await p.getByRole('button', { name: 'Send', exact: true }).click();
+await p.waitForTimeout(1200);
+await p
+  .locator('.response-options')
+  .getByRole('tab', { name: /^Tests/ })
+  .click();
+await p.waitForFunction(() =>
+  document.querySelector('.response-view')?.textContent.includes('unsupported schema dialect'),
+);
+await p.screenshot({ path: join(out, 'schema-dialect-incomplete-light.png') });
+fs.writeFileSync(
+  join(out, 'schema-dialect-results.json'),
+  JSON.stringify({ draft07TupleFixture: true, unknownDialectIncomplete: true }),
+);
+await b.close();

@@ -1,0 +1,421 @@
+.onboarding-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 24px;
+  background: color-mix(in srgb, var(--tone-0e0e0e, #0e0e0e) 88%, transparent);
+}
+
+.onboarding-dialog,
+.getting-started-card {
+  --onboarding-text: var(--tone-e2e2e2, #e2e2e2);
+  --onboarding-secondary: var(--tone-b5b5b5, #b5b5b5);
+  --onboarding-border: var(--tone-444444, #444444);
+  background: var(--panel, #121212);
+  color: var(--onboarding-text);
+  border: 1px solid var(--onboarding-border);
+  border-radius: 0;
+  line-height: 1.6;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.onboarding-dialog {
+  width: min(920px, 100%);
+  max-height: calc(100dvh - 48px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+
+.onboarding-header,
+.onboarding-actions,
+.getting-started-header,
+.getting-started-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.onboarding-header {
+  padding: 18px 26px;
+  border-bottom: 1px solid var(--onboarding-border);
+}
+
+.onboarding-brand {
+  font-size: 14px;
+  font-weight: 750;
+  letter-spacing: 0.18em;
+  margin-right: auto;
+}
+
+.onboarding-content {
+  padding: 36px 32px 28px;
+}
+
+.getting-started-eyebrow {
+  display: block;
+  color: var(--onboarding-secondary);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.onboarding-title {
+  margin: 10px 0 12px;
+  font-size: clamp(24px, 4vw, 34px);
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+
+.onboarding-description {
+  max-width: 660px;
+  margin: 0 0 28px;
+  color: var(--onboarding-secondary);
+  font-size: 13px;
+}
+
+.onboarding-account-status,
+.onboarding-status {
+  margin: 18px 0;
+  color: var(--onboarding-secondary);
+  font-size: 12px;
+}
+
+.onboarding-actions {
+  margin-top: 24px;
+}
+
+.onboarding-dialog button,
+.onboarding-dialog input,
+.onboarding-dialog textarea,
+.getting-started-card button {
+  border-radius: 0;
+}
+
+.onboarding-dialog button,
+.getting-started-card button {
+  min-height: 38px;
+  white-space: normal;
+  border-color: var(--onboarding-border);
+  background: var(--tone-1c1c1c, #1c1c1c);
+  color: var(--onboarding-text);
+}
+
+.onboarding-dialog button:not(:disabled):hover,
+.getting-started-card button:not(:disabled):hover {
+  background: var(--tone-282828, #282828);
+  border-color: var(--onboarding-secondary);
+  color: var(--onboarding-text);
+}
+
+.onboarding-dialog button.onboarding-primary {
+  background: var(--tone-e2e2e2, #e2e2e2);
+  color: var(--tone-121212, #121212);
+  border-color: var(--tone-e2e2e2, #e2e2e2);
+  font-weight: 600;
+}
+
+.onboarding-dialog button.onboarding-primary:not(:disabled):hover {
+  background: var(--tone-b5b5b5, #b5b5b5);
+  color: var(--tone-121212, #121212);
+}
+
+.onboarding-dialog :focus-visible,
+.getting-started-card :focus-visible {
+  outline: 2px solid var(--tone-e2e2e2, #e2e2e2);
+  outline-offset: 3px;
+  box-shadow: none;
+}
+
+.onboarding-dialog button:disabled,
+.getting-started-card button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.onboarding-tasks {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 12px;
+}
+
+.onboarding-dialog .onboarding-task {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 9px;
+  padding: 20px;
+  text-align: left;
+}
+
+.onboarding-dialog .onboarding-featured {
+  grid-row: span 2;
+  background: color-mix(in srgb, var(--tone-1c1c1c, #1c1c1c) 92%, #800020);
+  border-color: color-mix(in srgb, var(--onboarding-border) 55%, #b45d70);
+}
+
+.onboarding-endpoint {
+  padding: 6px 8px;
+  font-size: 11px;
+  border: 1px solid var(--onboarding-border);
+  overflow-wrap: anywhere;
+}
+
+.onboarding-open-example {
+  margin-top: auto;
+  padding-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.first-request-guide {
+  display: flex;
+  flex-shrink: 0;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 0 15px 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-inline-start: 3px solid #b45d70;
+  color: var(--muted);
+}
+
+.first-request-guide p {
+  margin: 0;
+  font-size: 12px;
+}
+
+.first-request-guide strong {
+  color: var(--tone-e2e2e2, #e2e2e2);
+  margin-inline-end: 5px;
+}
+
+.first-request-guide button {
+  flex-shrink: 0;
+}
+
+.onboarding-task-title {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.onboarding-task-detail {
+  color: var(--onboarding-secondary);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.getting-started-card .getting-started-skip {
+  margin-left: auto;
+  padding-inline: 4px;
+  background: transparent;
+  border-color: transparent;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.onboarding-error {
+  margin-top: 20px;
+  padding: 16px;
+  border: 1px solid var(--onboarding-secondary);
+  border-left-width: 3px;
+}
+
+.onboarding-error p {
+  margin-bottom: 12px;
+}
+
+.onboarding-footer {
+  border-top: 1px solid var(--onboarding-border);
+  padding: 16px 32px;
+  color: var(--onboarding-secondary);
+  font-size: 11px;
+}
+
+.onboarding-account {
+  min-width: 0;
+  border-block: 1px solid var(--onboarding-border);
+  padding-block: 20px;
+}
+
+/* Onboarding reuses identity consent only; source and team tools stay in Account. */
+.onboarding-account .account-view-tabs,
+.onboarding-account .account-repositories,
+.onboarding-account .account-teams {
+  display: none;
+}
+
+.onboarding-account .account-panel {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.onboarding-account .account-panel p {
+  color: var(--onboarding-secondary);
+}
+
+.onboarding-account .account-panel textarea {
+  max-width: 100%;
+}
+
+.getting-started-card {
+  width: min(100%, 560px);
+  padding: 18px 20px;
+  margin-block: 12px;
+}
+
+.getting-started-header {
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.getting-started-title {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 0 0 8px;
+}
+
+.getting-started-description {
+  color: var(--onboarding-secondary);
+  margin: 0;
+  font-size: 12px;
+}
+
+.getting-started-actions {
+  justify-content: space-between;
+  margin-top: 18px;
+}
+
+@media (max-width: 640px) {
+  .onboarding-overlay {
+    padding: 10px;
+  }
+
+  .onboarding-dialog {
+    max-height: calc(100dvh - 20px);
+  }
+
+  .onboarding-header {
+    padding: 14px 16px;
+    gap: 8px;
+  }
+
+  .onboarding-content {
+    padding: 26px 18px 20px;
+  }
+
+  .onboarding-tasks {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .onboarding-dialog .onboarding-featured {
+    grid-row: auto;
+  }
+
+  .onboarding-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .onboarding-footer {
+    padding: 14px 18px;
+  }
+
+  .onboarding-account .account-page-heading,
+  .onboarding-account .modal-actions,
+  .onboarding-account .account-session-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .onboarding-account .account-review-summary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.onboarding-dialog.onboarding-welcome {
+  width: min(600px, 100%);
+}
+
+.onboarding-welcome-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  width: min(100%, 350px);
+}
+
+.onboarding-welcome-actions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+}
+
+.onboarding-dialog,
+.getting-started-card {
+  --onboarding-text: var(--workbench-ink);
+  --onboarding-secondary: var(--workbench-subtle);
+  --onboarding-border: var(--workbench-border);
+  background: var(--workbench-surface);
+  border-radius: 9px;
+}
+
+.onboarding-dialog :is(button, input, textarea),
+.getting-started-card button {
+  border-radius: 5px;
+}
+
+.onboarding-dialog button.onboarding-primary,
+.onboarding-dialog button.onboarding-primary:not(:disabled):hover {
+  background: var(--workbench-action);
+  border-color: transparent;
+  color: var(--workbench-action-text);
+}
+
+.onboarding-dialog.onboarding-welcome {
+  width: min(700px, 100%);
+}
+
+.onboarding-welcome .onboarding-tasks {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr));
+  gap: 8px;
+}
+
+.onboarding-welcome .onboarding-task {
+  padding: 12px;
+  gap: 7px;
+}
+
+.onboarding-welcome .onboarding-featured {
+  grid-row: auto;
+}
+
+.onboarding-welcome .onboarding-welcome-actions {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.onboarding-welcome .onboarding-welcome-actions button {
+  min-height: 33px;
+  font-size: 11px;
+}

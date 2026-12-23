@@ -1,0 +1,14 @@
+**/node_modules/**
+**/target/**
+**/dist/**
+**/.next/**
+**/coverage/**
+**/graphify-out/**
+**/*.tsbuildinfo
+**/package-lock.json
+**/next-env.d.ts
+.local/**
+.local-tmp/**
+desktop/docs/**
+
+desktop/src-tauri/gen/**

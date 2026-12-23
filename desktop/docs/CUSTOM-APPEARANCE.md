@@ -1,0 +1,7 @@
+# Device-local custom appearance
+
+Settings -> Custom appearance accepts an exact JSON palette with enabled, background, surface, text, muted, border, accent, font and codeFont. Import loads a draft, never applies automatically. Review then Apply. Export contains only the applied palette. Reload restores the saved palette; Reset returns the built-in theme. Enabled palettes override Light/Dark; disabling restores the selected built-in theme.
+
+Colors are six-digit hex values, not CSS. JSON is bounded to 16KB. Text and muted colors need 4.5:1 contrast against both backgrounds, borders 1.5:1, white button text 4.5:1 against accent. These checks do not certify every syntax/status color. Fonts are installed system stacks only: system/mono/serif and system-mono/consolas/courier. No remote font, CSS, executable expression, request or model call. The original logo is unchanged. Persistence is device-local localStorage, not workspace/cloud sync. Storage failure refuses Apply/Reset rather than claiming persistence. Exact pre-loss visual/performance parity and native rendering are not established.
+
+Local acceptance covers invalid fields/refusal, draft-only import, explicit apply, reload persistence, palette-only export, reset, no workspace/API/model writes, custom palette across Light/Dark changes, and actual rendered pixels. Selected request/tab backgrounds and foregrounds are asserted against the applied palette.

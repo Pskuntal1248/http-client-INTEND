@@ -1,12 +1,14 @@
+> Historical November3 baseline document,not a current restoration inventory. See RESTORATION-STATUS.md for current source deltas and MCP-ASSISTED-INVESTIGATION.md for the exercised end-to-end MCP workflow. Entries below saying unsupported/not implemented can be stale after restoration. No native or live-provider acceptance is implied.
+
 # End-to-end delivery status
 
 The desired finish line is install > use actual protocols and AI > save/share deliberately > receive a signed app update. A source archive is a checkpoint, not that finish line.
 
 | Workflow | Current evidence | Remaining gate / next step |
 | --- | --- | --- |
-| HTTP/GraphQL, WebSocket/SSE, stop/failure paths | Actual Rust loopback fixtures, browser interaction tests | Target-native WebView and real service smoke checks |
+| HTTP/GraphQL, WebSocket/SSE, stop/failure paths | Actual Java loopback fixtures, Rust child-process bridge checks and browser interaction tests | Target-native WebView and real service smoke checks |
 | Local projects and save/reopen | Separate storage, opaque runtime sessions, late-task isolation, corruption/backup guards; focused audit | Abrupt power-loss recovery, target-native file/dialog behavior |
-| Collections, response inspection, runner | Whole-group rename/delete/collapse, request moves; raw/pretty/search/text download; stop-on-failure and reviewed report | Final audit/retest of this new batch |
+| Collections, response inspection, runner | Whole-group rename/delete/collapse, request moves; raw/pretty/search/text download; stop-on-failure and reviewed report | Development regression passes; target-native interaction acceptance remains open |
 | Portable sharing | Reviewed/redacted file export and import. No automatic recipient disclosure | User reviews file and chooses their Git or file-sharing route. Live sync intentionally not implemented |
 | Integrated AI | Bounded inspect/lint/propose tools, consent, cancellation and reviewed apply. Local fixture mechanics verified | Real tool-capable model on an approved no-cost route, real request quality acceptance. No provider/key bundled |
 | Installable desktop | Tauri source and native build commands; artifact-only manual CI template | First target OS/CPU, native build/launch. Current environment lacks GTK development packages; Windows cross toolchain unavailable. No verified installer yet |

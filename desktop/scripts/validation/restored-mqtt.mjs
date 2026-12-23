@@ -1,0 +1,41 @@
+import { chromium } from 'playwright-core';
+import fs from 'node:fs';
+import { join } from 'node:path';
+const out = process.env.INTEND_TEST_OUTPUT,
+  b = await chromium.launch({
+    executablePath: '/usr/bin/google-chrome-stable',
+    headless: true,
+    args: ['--no-sandbox'],
+  }),
+  p = await b.newPage({ viewport: { width: 1440, height: 1000 } });
+await p.addInitScript(
+  (t) => sessionStorage.setItem('intend-dev-token', t),
+  process.env.INTEND_DEV_TOKEN,
+);
+await p.goto('http://127.0.0.1:1420');
+await p.getByLabel('Request URL').waitFor();
+await p.locator('.request-options').getByRole('tab', { name: 'MQTT', exact: true }).click();
+await p.getByLabel('MQTT endpoint').fill('mqtt://127.0.0.1:4321');
+await p.getByLabel('MQTT topic').fill('fixture/topic');
+await p.getByLabel('MQTT payload').fill('fixture-private-雪');
+await p.getByRole('button', { name: 'Review exact MQTT publish', exact: true }).click();
+await p.getByLabel('MQTT review').waitFor();
+if (fs.existsSync(join(out, 'mqtt-received.json'))) throw Error('Review sent');
+await p.getByRole('button', { name: 'Decline MQTT publish', exact: true }).click();
+if (fs.existsSync(join(out, 'mqtt-received.json'))) throw Error('Decline sent');
+await p.getByRole('button', { name: 'Review exact MQTT publish', exact: true }).click();
+await p.getByLabel('MQTT review').waitFor();
+await p.getByLabel('MQTT review').scrollIntoViewIfNeeded();
+await p.screenshot({ path: join(out, 'mqtt-review.png') });
+await p.getByLabel('Approve MQTT publish').check();
+await p.getByRole('button', { name: 'Send reviewed MQTT publish', exact: true }).click();
+await p.waitForFunction(() =>
+  document
+    .querySelector('[aria-label="MQTT result"]')
+    ?.value.includes('written-not-delivery-confirmed'),
+);
+const received = JSON.parse(fs.readFileSync(join(out, 'mqtt-received.json')));
+if (received.topic !== 'fixture/topic' || received.payload !== 'fixture-private-雪')
+  throw Error('Wire differsfromreview');
+await p.screenshot({ path: join(out, 'mqtt-result.png') });
+await b.close();

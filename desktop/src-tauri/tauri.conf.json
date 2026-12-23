@@ -17,21 +17,27 @@
         "width": 1440,
         "height": 940,
         "minWidth": 1050,
-        "minHeight": 700
+        "minHeight": 700,
+        "decorations": true,
+        "titleBarStyle": "Overlay",
+        "hiddenTitle": true,
+        "trafficLightPosition": { "x": 14, "y": 19 }
       }
     ],
     "security": {
-      "csp": "default-src 'self'; connect-src ipc: http://ipc.localhost; img-src 'self' data:; style-src 'self' 'unsafe-inline'",
-      "capabilities": [
-        "main"
-      ]
+      "csp": "default-src 'self'; connect-src ipc: http://ipc.localhost; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'",
+      "capabilities": ["main"]
     }
   },
   "bundle": {
     "active": true,
     "targets": "all",
     "shortDescription": "Local-first API workspace with a review-first AI assistant",
-    "category": "DeveloperTool"
+    "category": "DeveloperTool",
+    "resources": {
+      "../java-backend/target/intend-runtime.jar": "java/intend-runtime.jar",
+      "../java-backend/target/runtime/": "java/runtime/"
+    }
   },
   "plugins": {
     "updater": {

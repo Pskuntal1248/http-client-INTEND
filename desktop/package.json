@@ -8,18 +8,26 @@
     "build": "tsc -b && vite build",
     "test": "vitest run",
     "tauri": "tauri",
-    "desktop:dev": "tauri dev --features desktop",
-    "desktop:build": "tauri build --features desktop",
-    "preview:local": "node scripts/dev-preview.mjs",
+    "desktop:dev": "npm run backend:build && tauri dev --features desktop",
+    "desktop:build": "npm run backend:bundle && tauri build --features desktop",
+    "preview:local": "npm run backend:build && node scripts/dev-preview.mjs",
     "check": "node scripts/validate.mjs",
     "mac:acceptance": "node scripts/mac-acceptance.mjs",
-    "native:build": "node scripts/native-build.mjs"
+    "native:build": "node scripts/native-build.mjs",
+    "backend:build": "node scripts/java-backend.mjs",
+    "backend:test": "node scripts/java-backend.mjs --test",
+    "backend:bundle": "node scripts/java-backend.mjs --bundle",
+    "dev:native": "vite --host 127.0.0.1",
+    "acceptance:local": "python3 scripts/validation/current-acceptance.py",
+    "native:acceptance": "node scripts/native-acceptance.mjs"
   },
   "dependencies": {
     "@tauri-apps/api": "^2.0.0",
+    "fflate": "^0.8.3",
     "lucide-react": "^0.468.0",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "yaml": "^2.9.1"
   },
   "devDependencies": {
     "@playwright/test": "^1.49.0",

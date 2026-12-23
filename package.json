@@ -1,0 +1,21 @@
+{
+  "name": "intend-project-tools",
+  "private": true,
+  "scripts": {
+    "setup": "npm ci --prefix desktop && npm ci --prefix website",
+    "dev": "node scripts/dev.mjs",
+    "dev:desktop": "npm --prefix desktop run preview:local",
+    "dev:website": "npm --prefix website run dev -- --hostname 127.0.0.1 --port 3000",
+    "test": "npm --prefix desktop test",
+    "test:backend": "npm --prefix desktop run backend:test",
+    "build": "npm --prefix desktop run build && npm --prefix website run build",
+    "clean": "node scripts/clean.mjs",
+    "format": "prettier --write \"desktop/{src,tests,scripts,java-backend/src}/**/*.{ts,tsx,js,mjs,cjs,css,json,java}\" \"website/{src,scripts}/**/*.{ts,tsx,js,mjs,cjs,css,json}\" \"desktop/*.{ts,json,html}\" \"website/*.{ts,mjs,json}\" \"desktop/src-tauri/{tauri.conf,capabilities/*}.json\" \"scripts/**/*.mjs\" desktop/java-backend/pom.xml package.json .prettierrc.json",
+    "format:check": "prettier --check \"desktop/{src,tests,scripts,java-backend/src}/**/*.{ts,tsx,js,mjs,cjs,css,json,java}\" \"website/{src,scripts}/**/*.{ts,tsx,js,mjs,cjs,css,json}\" \"desktop/*.{ts,json,html}\" \"website/*.{ts,mjs,json}\" \"desktop/src-tauri/{tauri.conf,capabilities/*}.json\" \"scripts/**/*.mjs\" desktop/java-backend/pom.xml package.json .prettierrc.json"
+  },
+  "devDependencies": {
+    "@prettier/plugin-xml": "3.4.2",
+    "prettier": "3.10.1",
+    "prettier-plugin-java": "2.12.0"
+  }
+}

@@ -1,0 +1,7 @@
+# Reviewed Socket.IO namespace event
+
+Socket.IO inspector now accepts / or a literal ASCII slash-separated namespace, max200characters. Server WebSocket path is separate. Review shows exact endpoint, namespace, JSON packet, arguments, acknowledgement choice and effects/cost warning. Namespace may route data to different handlers or recipients. Review/decline makes no connection. Any edited field invalidates review. Approval is single-use.
+
+Engine.IO4 WebSocket handshake then one Socket.IO5 namespace connection/event/disconnect. Optional matching acknowledgement uses the exact namespace and ID1, JSON array max32items/64KB,5second wait. Wrong namespace/ID/packet rejects with acceptance unknown and no retry. Acknowledgement is untrusted server data, not business-success proof. An unacknowledged written event is not proof of delivery/execution. No authentication, polling, binary, listener, reconnection or persistent session. Inputs remain inspector-session-only, not saved or model context. No full historical Socket.IO session parity or external/native acceptance.
+
+Actual masked WebSocket unit peers verify default/custom namespace handshake, event, matching ACK, wrong ID refusal and one-use replay refusal. UI verifies /admin exact review/decline0calls/approved event/ACK with unchanged packet. Default namespace UI regression passes. Source https://socket.io/docs/v4/socket-io-protocol/

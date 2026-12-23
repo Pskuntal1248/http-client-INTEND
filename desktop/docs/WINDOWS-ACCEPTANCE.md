@@ -1,0 +1,3 @@
+# Windows11 native acceptance,noWSL
+
+Use NATIVE-ACCEPTANCE-HANDOFF.md for the current precise prerequisites,PowerShell commands,actual packaging paths and failure collection. The existing source uses native MSVC/WebView2 and npm run native:acceptance. Do not create a new checkout or change branches. Windows packaging/installation/launch are not yet verified. The helper selects NSIS,not MSI/WiX,and never signs,publishes or launches automatically. Actual Python feature execution requires literal python3 on the GUI app's PATH;py/python alone is not enough in current Java code. No browser or Linux pass replaces Windows evidence.
