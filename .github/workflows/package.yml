@@ -3,7 +3,7 @@ name: Package Intend
 on:
   push:
     tags:
-      - 'v*'
+      - 'v[12].*'
   repository_dispatch:
     types: [build-installers]
   workflow_dispatch:

@@ -1,7 +1,7 @@
 {
   "name": "intend-workspace",
   "private": true,
-  "version": "3.0.0-dev",
+  "version": "3.0.0-beta.1",
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
