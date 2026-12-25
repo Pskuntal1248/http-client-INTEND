@@ -495,26 +495,26 @@ function CapabilityNotes() {
   const rows = [
     [
       'The request speaks its own language.',
-      'HTTP and GraphQL editors, plus text WebSocket and SSE surfaces in development. gRPC is planned.',
+      'Choose HTTP, GraphQL, gRPC, WebSocket, SSE, MQTT, Socket.IO or an AI model request. Each opens its own editor.',
     ],
     [
       'Context stays with the work.',
-      'Projects, collections and environment variables are stored locally. Current exchange uses JSON files, not Git directory sync.',
+      'Switch environments to run the same request against a local API or staging server.',
     ],
     [
       'Expected results become checks.',
-      'Declarative assertions and a bounded collection runner are in development. A fixture pass is not native or Java release verification.',
+      'Add checks for response status, headers and JSON fields. Run a collection to see which requests pass.',
     ],
     [
       'A starting point, not a blank page.',
-      'Narrow cURL, Postman and OpenAPI JSON import paths are present. Full-fidelity migration, ZIP and Bruno import are not implemented.',
+      'Preview a cURL command, Postman or Insomnia collection, or OpenAPI document before importing it.',
     ],
   ];
   return (
     <section className="capability-notes" id="details">
       <div className="scene-top">
         <span>04 / UNDER THE HOOD</span>
-        <span>DEVELOPMENT, IN PLAIN WORDS</span>
+        <span>DESKTOP BETA</span>
       </div>
       <h2>
         Less ceremony.
@@ -642,7 +642,7 @@ function EvidenceFilm({ index }: { index: number }) {
               </button>
             ))}
           </div>
-          <p>Actual browser development recording · Local fixture</p>
+          <p>Workspace recording · Local server</p>
         </div>
       )}
     </div>
@@ -1116,7 +1116,7 @@ function ContextSection() {
         <article>
           <span>01</span>
           <h3>Local by design.</h3>
-          <p>Projects, collections and environments stay together in the development workspace.</p>
+          <p>Projects, collections and environments stay together on your device.</p>
         </article>
         <article>
           <span>02</span>
@@ -1127,10 +1127,9 @@ function ContextSection() {
         </article>
         <article>
           <span>03</span>
-          <h3>Share files, not claims.</h3>
+          <h3>Export a collection.</h3>
           <p>
-            Current exchange is JSON files. Git directory sync is planned, not presented as
-            finished.
+            Check for private values before sharing an exported JSON file.
           </p>
         </article>
       </div>
@@ -1172,13 +1171,12 @@ function ImportSection() {
             headers before it becomes part of your workspace.
           </p>
           <div className="format-tags">
-            <span>cURL</span>
-            <span>Postman</span>
-            <span>OpenAPI JSON</span>
+            {Object.entries({curl:'cURL',postman:'Postman',insomnia:'Insomnia',openapiinitiative:'OpenAPI'}).map(([id,name]) => (
+              <span key={id}><i aria-hidden="true" style={{maskImage:'url(/landing/'+id+'.svg)'}} />{name}</span>
+            ))}
           </div>
           <small>
-            Narrow import paths are in development. Full-fidelity migration, ZIP and Bruno import
-            are not implemented.
+            Review the import preview for unsupported fields before saving.
           </small>
         </div>
         <div className="import-machine">
@@ -1234,46 +1232,6 @@ function ImportSection() {
     </section>
   );
 }
-function DevelopmentPath() {
-  const [stage, S] = useState(0);
-  const rows = [
-    [
-      'In the development source',
-      'HTTP and GraphQL editing, local projects, collections, environments, response viewing and bounded checks. Films on this page show that browser development interface.',
-    ],
-    [
-      'Before a native release',
-      'The Java-backed Tauri rebuild, native packaging and release verification remain ahead. There is no rebuilt installer on this page.',
-    ],
-    [
-      'Further ahead',
-      'Git directory sync, deeper response tools and outbound AI-context review are planned or prototype work. They are not represented as completed here.',
-    ],
-  ];
-  return (
-    <section className="development-path">
-      <span className="eyebrow">AN HONEST VIEW OF THE PROJECT</span>
-      <h2>
-        A clear direction.
-        <br />
-        <em>A visible work in progress.</em>
-      </h2>
-      <div className="development-rail">
-        {rows.map(([title, body], i) => (
-          <button key={title} aria-pressed={stage === i} onClick={() => S(i)}>
-            <span>0{i + 1}</span>
-            <strong>{title}</strong>
-            <i>{stage === i ? '↓' : '→'}</i>
-          </button>
-        ))}
-      </div>
-      <div className="development-panel" key={stage}>
-        <span>0{stage + 1} / STATUS</span>
-        <p>{rows[stage][1]}</p>
-      </div>
-    </section>
-  );
-}
 export function Landing() {
   const [faq, F] = useState(-1),
     [menu, M] = useState(false);
@@ -1323,41 +1281,20 @@ export function Landing() {
           </div>
         </nav>
         <main id="top">
-          <section className="new-hero">
-            <div className="hero-kicker">
-              <span>AN INDEPENDENT API WORKSPACE</span>
-              <span>DESKTOP / INDEPENDENT</span>
-            </div>
-            <header className="photo-hero-copy">
-              <h1>Send with intent.</h1>
-              <p>An API workspace for the whole request, from first call to checked response.</p>
-            </header>
-            <div className="hero-bottom">
-              <p>
-                Write the call.
-                <br />
-                Stay with the response.
-              </p>
-              <div className="hero-primary-actions">
-                <Link href="/download" className="round-cta">
-                  <span>Download INTEND</span>
-                  <b>→</b>
-                </Link>
-                <a
-                  href="https://github.com/pskuntal1248/http-client-intend"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hero-github"
-                >
-                  <Github size={14} aria-hidden="true" /> View on GitHub ↗
-                </a>
+          <section className="release-hero">
+            <div>
+              <span className="eyebrow">INTEND 3 / DESKTOP BETA</span>
+              <h1>Send with <br />intent<span>.</span></h1>
+              <p>Build requests, inspect responses and run checks in a local API workspace. Start with a URL or import your collection.</p>
+              <div className="release-links">
+                <Link href="/download">Download INTEND <span aria-hidden="true">↓</span></Link>
+                <a href="#demo">Watch the demo <span aria-hidden="true">↘</span></a>
               </div>
+              <small>macOS · Windows · Linux</small>
             </div>
-            <div className="hero-statement" aria-hidden="true">
-              <span>REQUEST</span>
-              <i>→</i>
-              <span>RESPONSE</span>
-            </div>
+            <a className="workspace-shot" href={dark ? '/landing/work-dark.png' : '/landing/work-light.png'} target="_blank" rel="noopener noreferrer">
+              <img width="1792" height="1288" src={dark ? '/landing/work-dark.png' : '/landing/work-light.png'} alt="INTEND showing a GET request and its JSON response. Open full size in a new tab." />
+            </a>
           </section>
           <section className="product-stage" id="demo">
             <div className="stage-heading">
@@ -1370,7 +1307,7 @@ export function Landing() {
                 </h2>
               </div>
               <p>
-                The actual development UI.
+                A request from start to finish.
                 <br />A local test server. One complete request.
               </p>
             </div>
@@ -1403,42 +1340,37 @@ export function Landing() {
           <ContextSection />
           <ImportSection />
           <CapabilityNotes />
-          <DevelopmentPath />
           <section className="build-section" id="build">
             <div>
-              <span className="eyebrow">STILL TAKING SHAPE</span>
+              <span className="eyebrow">GET STARTED</span>
               <h2>
-                Built deliberately.
+                Your first request
                 <br />
-                <em>Not finished yet.</em>
+                <em>in INTEND.</em>
               </h2>
-              <p>
-                Download the existing v2 JavaFX release, or follow the next workspace in
-                development. The recordings above show the development interface, not the released
-                installer.
-              </p>
+              <p>Open the sample request, check the destination, then select Send to inspect the JSON response.</p>
               <div className="release-actions">
-                <Link href="/download">Download v2 →</Link>
+                <Link href="/download">Choose a download →</Link>
                 <Link href="/docs">Read the docs ↗</Link>
                 <TextLink href="https://github.com/pskuntal1248/http-client-intend">
                   View on GitHub ↗
                 </TextLink>
               </div>
-              <small className="repo-note">The repository may describe an earlier version.</small>
+              <small className="repo-note">The recordings show a development build.</small>
             </div>
             <div className="questions">
               {[
                 [
                   'Can I install this version?',
-                  'The Download page offers the existing v2 JavaFX release. The new Tauri workspace shown above is in development and is not an installable release yet.',
+                  'Choose the desktop beta to test the new workspace, or use the stable v2 release. Back up existing projects before testing.',
                 ],
                 [
                   'Does local mean offline?',
                   'Workspace data is local. Sending an API request contacts its destination, and using a remote model contacts your configured provider.',
                 ],
                 [
-                  'What is coming next?',
-                  'The Java migration, deeper response tools and outbound AI-context review remain planned or prototype work. They are not presented here as completed features.',
+                  'Do I need an API key?',
+                  'The sample works without a key. For a protected API or hosted AI model, use credentials from your provider.',
                 ],
               ].map(([q, a], i) => (
                 <article key={q}>

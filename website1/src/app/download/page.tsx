@@ -1,18 +1,146 @@
-"use client";
+'use client';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import {Github} from 'lucide-react';
-import {OsIcon} from '@/components/landing/PlatformIcons';
-import {useTheme} from '@/components/theme-provider';
+import { Github } from 'lucide-react';
+import { OsIcon } from '@/components/landing/PlatformIcons';
+import { useTheme } from '@/components/theme-provider';
 import '@/components/landing/style.css';
 import '@/components/landing/resource-motion.css';
 import '@/components/landing/source-adaptations.css';
 import '@/components/landing/distinct-composition.css';
 import '@/components/landing/website-buttons.css';
 import './download.css';
-const repo='https://github.com/pskuntal1248/http-client-intend';
-const platforms=[
- {name:'macOS',symbol:'⌘',detail:'Existing v2 disk image',files:[{label:'Intend-2.0.0.dmg',url:'https://github.com/Pskuntal1248/http-client-INTEND/releases/download/v2.0.0/Intend-2.0.0.dmg'}]},
- {name:'Windows',symbol:'⊞',detail:'Existing v2 installers',files:[{label:'Intend-2.0.0.msi',url:'https://github.com/Pskuntal1248/http-client-INTEND/releases/download/v2.0.0/Intend-2.0.0.msi'},{label:'Intend-2.0.0.exe',url:'https://github.com/Pskuntal1248/http-client-INTEND/releases/download/v2.0.0/Intend-2.0.0.exe'}]},
- {name:'Linux',symbol:'>_',detail:'Existing v2 Debian and RPM packages',files:[{label:'intend_2.0.0-1_amd64.deb',url:'https://github.com/Pskuntal1248/http-client-INTEND/releases/download/v2.0.0/intend_2.0.0-1_amd64.deb'},{label:'intend-2.0.0-1.x86_64.rpm',url:'https://github.com/Pskuntal1248/http-client-INTEND/releases/download/v2.0.0/intend-2.0.0-1.x86_64.rpm'}]}
+const repo = 'https://github.com/pskuntal1248/http-client-intend';
+const beta = repo + '/releases/download/desktop-3.0.0-beta.1/';
+const stable = repo + '/releases/download/v2.0.0/';
+const platforms = [
+  { name: 'macOS', detail: 'Apple silicon · DMG', file: 'INTEND-3.0.0-beta.1-mac-arm64.dmg',
+    legacy: ['Intend-2.0.0.dmg'] },
+  { name: 'Windows', detail: '64-bit · EXE', file: 'INTEND-3.0.0-beta.1-windows-x64.exe',
+    legacy: ['Intend-2.0.0.msi', 'Intend-2.0.0.exe'] },
+  { name: 'Linux', detail: 'Debian / Ubuntu · AMD64', file: 'INTEND-3.0.0-beta.1-linux-amd64.deb',
+    legacy: ['intend_2.0.0-1_amd64.deb', 'intend-2.0.0-1.x86_64.rpm'] },
 ];
-export default function DownloadPage(){const {theme,toggleTheme}=useTheme();return <div className="intend-site direction-two download-site" data-theme={theme}><nav className="site-nav" aria-label="Download navigation"><Link href="/" className="brand" aria-label="INTEND home"><img src="/logo.png" alt=""/><b>INTEND</b></Link><div className="download-nav"><Link href="/">Home</Link><Link href="/docs">Docs</Link><a href={repo} target="_blank" rel="noopener noreferrer"><Github size={15} aria-hidden="true"/> GitHub ↗</a><button className="theme-toggle" aria-label={theme==='dark'?'Switch to light mode':'Switch to dark mode'} onClick={toggleTheme}>{theme==='dark'?'Light':'Dark'}</button></div></nav><main className="download-main"><Link href="/" className="download-back">← Back to the workspace</Link><header className="download-header"><div className="hero-kicker"><span>DOWNLOAD / INTEND</span><span>EXISTING RELEASE · V2.0.0</span></div><h1>Make the call.<br/><em>On your desktop.</em></h1><p>The existing JavaFX release, for macOS, Windows and Linux. Choose the package for your computer.</p></header><div className="release-notice"><span>RELEASE NOTE</span><p>These are the original v2.0.0 downloads. The new Tauri workspace shown on the home page is in development and is not included in these installers.</p></div><section className="platform-grid" aria-label="Platform downloads">{platforms.map((p,i)=><article className="platform-card" key={p.name}><div className="platform-top"><span>0{i+1} / {p.name.toUpperCase()}</span><span className="platform-logo" aria-hidden="true"><OsIcon slot={p.name==='macOS'?'macos':p.name==='Windows'?'windows':'linux'}/></span></div><h2>{p.name}</h2><p>{p.detail}</p><div className="platform-files">{p.files.map(f=><a key={f.label} href={f.url}><span>{f.label}</span><b aria-hidden="true">↓</b></a>)}</div><small>Download from GitHub Releases</small></article>)}</section><section className="install-notes"><div><span className="eyebrow">BEFORE YOU BEGIN</span><h2>A clear start.<br/><em>No guesswork.</em></h2></div><div><article><span>01</span><h3>Choose your platform.</h3><p>Use the existing package for your operating system. Check the release notes for platform-specific details before installation.</p></article><article><span>02</span><h3>Follow the setup guide.</h3><p>The docs cover the existing client and its request workflow. The rebuilt workspace remains a separate development project.</p><Link href="/docs">Read the documentation ↗</Link></article><article><span>03</span><h3>Inspect the release.</h3><p>See the original release assets and notes directly on GitHub.</p><a href="https://github.com/Pskuntal1248/http-client-INTEND/releases/tag/v2.0.0" target="_blank" rel="noopener noreferrer">View v2.0.0 on GitHub ↗</a></article></div></section></main><footer className="download-footer"><Link href="/" className="brand"><img src="/logo.png" alt=""/><b>INTEND</b></Link><div><Link href="/">Home</Link><Link href="/docs">Docs</Link><a href={repo} target="_blank" rel="noopener noreferrer"><Github size={15} aria-hidden="true"/> GitHub ↗</a></div><span>INDEPENDENT API TOOLING.</span></footer></div>}
+export default function DownloadPage() {
+  const { theme, toggleTheme } = useTheme();
+  const [platform, setPlatform] = useState('');
+  useEffect(() => {
+    const os = navigator.platform;
+    if (navigator.maxTouchPoints > 1 && /Mac/.test(os)) return;
+    if (/Android|iPhone|iPad/.test(navigator.userAgent)) return;
+    setPlatform(/Mac/.test(os) ? 'macOS' : /Win/.test(os) ? 'Windows' : /Linux/.test(os) ? 'Linux' : '');
+  }, []);
+  return (
+    <div className="intend-site direction-two download-site" data-theme={theme}>
+      <nav className="site-nav" aria-label="Download navigation">
+        <Link href="/" className="brand" aria-label="INTEND home">
+          <img src="/intend-symbol.png" alt="" />
+          <b>INTEND</b>
+        </Link>
+        <div className="download-nav">
+          <Link href="/">Home</Link>
+          <Link href="/docs">Docs</Link>
+          <a href={repo} target="_blank" rel="noopener noreferrer">
+            <Github size={15} aria-hidden="true" /> GitHub ↗
+          </a>
+          <button
+            className="theme-toggle"
+            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            onClick={toggleTheme}
+          >
+            {theme === 'dark' ? 'Light' : 'Dark'}
+          </button>
+        </div>
+      </nav>
+      <main className="download-main">
+        <header className="download-header">
+          <div className="hero-kicker">
+            <span>DESKTOP BETA</span>
+            <span>3.0.0-BETA.1</span>
+          </div>
+          <h1>Download INTEND</h1>
+          <p>Try the new local workspace. The runtime is included and you can start without an account.</p>
+        </header>
+        <div className="release-notice">
+          <span>BEFORE INSTALLING</span>
+          <p>Back up your workspace first. The beta has no publisher signature or Apple notarization. Your system may block installation. Keep security protections enabled.</p>
+        </div>
+        <section className="platform-grid" aria-label="Platform downloads">
+          {platforms.map((p, i) => (
+            <article className="platform-card" data-current={platform === p.name} key={p.name}>
+              <div className="platform-top">
+                <span>
+                  {platform === p.name ? 'YOUR OPERATING SYSTEM' : '0' + (i + 1)}
+                </span>
+                <span className="platform-logo" aria-hidden="true">
+                  <OsIcon
+                    slot={p.name === 'macOS' ? 'macos' : p.name === 'Windows' ? 'windows' : 'linux'}
+                  />
+                </span>
+              </div>
+              <h2>{p.name}</h2>
+              <p>{p.detail}</p>
+              <div className="platform-files">
+                <a href={beta + p.file}>
+                  <span>Download for {p.name}</span><b aria-hidden="true">↓</b>
+                </a>
+              </div>
+              <details>
+                <summary>Stable v2 downloads</summary>
+                {p.legacy.map(file => <a key={file} href={stable + file}>{file}</a>)}
+              </details>
+            </article>
+          ))}
+        </section>
+        <div className="verification">
+          <a href={beta + 'SHA256SUMS.txt'}>SHA-256 checksums ↓</a>
+          <a href={repo + '/releases/tag/desktop-3.0.0-beta.1'}>Release notes ↗</a>
+        </div>
+        <section className="install-notes">
+          <div>
+            <h2>From download to first request</h2>
+          </div>
+          <div>
+            <article>
+              <span>01</span>
+              <h3>Download your installer</h3>
+              <p>
+                Choose the macOS disk image, a Windows installer, or the Linux package for your
+                distribution.
+              </p>
+            </article>
+            <article>
+              <span>02</span>
+              <h3>Install and open INTEND</h3>
+              <p>
+                On macOS, open the disk image and drag INTEND to Applications. On Windows, run the
+                installer. On Linux, install the downloaded DEB package.
+              </p>
+              <Link href="/docs/getting-started/download">Read the download guide ↗</Link>
+            </article>
+            <article>
+              <span>03</span>
+              <h3>Send your first request</h3>
+              <p>Choose Send a sample request, review the URL and select Send. Open Body to inspect the JSON, then save your changes.</p>
+              <Link href="/docs/api-client/sending-requests">Read the request guide ↗</Link>
+            </article>
+          </div>
+        </section>
+      </main>
+      <footer className="download-footer">
+        <Link href="/" className="brand">
+          <img src="/intend-symbol.png" alt="" />
+          <b>INTEND</b>
+        </Link>
+        <div>
+          <Link href="/">Home</Link>
+          <Link href="/docs">Docs</Link>
+          <a href={repo} target="_blank" rel="noopener noreferrer">
+            <Github size={15} aria-hidden="true" /> GitHub ↗
+          </a>
+        </div>
+        <span>INDEPENDENT API TOOLING.</span>
+      </footer>
+    </div>
+  );
+}

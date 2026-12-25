@@ -1,7 +1,7 @@
 import { chromium } from '@playwright/test';
 import fs from 'node:fs';
 fs.mkdirSync('qa-results', { recursive: true });
-const b = await chromium.launch({ headless: true });
+const b = await chromium.launch({ headless: true, executablePath: process.env.CHROMIUM_PATH });
 const results = [];
 const check = (v, s) => {
   if (!v) throw Error(s);

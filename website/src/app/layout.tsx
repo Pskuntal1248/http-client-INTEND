@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://intend-1.vercel.app'),
   title: 'INTEND | The API workspace',
   description:
-    'Make the call. Keep the context. Download the existing INTEND release and explore the next API workspace in development.',
+    'Build and test API requests in a local workspace for macOS, Windows and Linux. Import collections, inspect JSON and run checks.',
 };
 
 export default function RootLayout({

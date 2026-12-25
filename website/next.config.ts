@@ -5,6 +5,7 @@ const withNextra = nextra({
 });
 
 export default withNextra({
+  outputFileTracingRoot: process.cwd(),
   experimental: { cpus: 1, webpackBuildWorker: true },
   async redirects() {
     return [

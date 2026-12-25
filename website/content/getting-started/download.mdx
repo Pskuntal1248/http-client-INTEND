@@ -1,70 +1,24 @@
-# Download Intend
+# Download INTEND
 
-Get Intend via a native installer for your platform, or build from source.
+[Choose a desktop installer](/download). The v3 beta includes the Java runtime. You can use a local workspace without an account.
 
-## Native Installers
+## Before installing
 
-<Tabs items={["macOS", "Windows", "Linux"]}>
-	<Tabs.Tab>
+Back up existing projects. The beta is for testing and does not automatically migrate older workspaces. The Windows build has no publisher signature and the macOS build is not notarized. If your system blocks installation, keep its security protections enabled.
 
-Download the `.dmg` from [intend-1.vercel.app](https://intend-1.vercel.app). Open the disk image and drag **Intend** into your Applications folder.
+## Choose a package
 
-	</Tabs.Tab>
-	<Tabs.Tab>
+- **macOS on Apple silicon** — Open the DMG and drag INTEND to Applications.
+- **Windows x64** — Run the EXE installer and follow the setup prompts.
+- **Debian or Ubuntu on AMD64** — Open the DEB with your package manager and install its dependencies.
 
-Download the `.msi` from [intend-1.vercel.app](https://intend-1.vercel.app). Run the installer wizard and follow the prompts.
+The [download page](/download) also lists stable v2 files and beta SHA-256 checksums.
 
-	</Tabs.Tab>
-	<Tabs.Tab>
+## Make the first call
 
-Download the package for your distribution from [intend-1.vercel.app](https://intend-1.vercel.app).
+1. Choose **Send a sample request** to open a draft.
+2. Review the public JSONPlaceholder URL. Select **Send** to contact it.
+3. Check the status and inspect the JSON in **Body**. Use **Headers** to see response metadata.
+4. Select **Save changes** to keep the request. Right-click it in **Collections** to rename or delete it.
 
-**Debian / Ubuntu**
-```bash
-sudo dpkg -i intend_*.deb
-```
-
-**Fedora / RHEL**
-```bash
-sudo rpm -i intend-*.rpm
-```
-
-	</Tabs.Tab>
-</Tabs>
-
-<Callout type="info">
-All installers bundle a JDK — no separate Java installation required.
-</Callout>
-
-## Building from Source
-
-**Prerequisites:**
-- JDK 17+ (with `jpackage` for native packaging)
-- Maven 3.8+ (or use the included wrapper)
-- WiX Toolset 3.x (Windows only, for MSI generation)
-
-Clone and run:
-```bash
-git clone https://github.com/pskuntal1248/http-client-intend.git
-cd http-client-intend
-./mvnw spring-boot:run
-```
-
-Standalone JAR:
-```bash
-./mvnw clean package -DskipTests
-java -jar target/intend-2.0.0-SNAPSHOT.jar
-```
-
-<Callout type="warning">
-WiX Toolset is only required on Windows for generating `.msi` installers. It is not needed for development or on other platforms.
-</Callout>
-
-## System Requirements
-
-| Component | Version |
-|---|---|
-| Java | 17+ |
-| Spring Boot | 3.2 |
-| JavaFX | 21 |
-| OS | macOS, Windows, or Linux |
+To work with an existing API, choose **Import a collection** and review the proposed changes. You can reopen these choices from **Getting started**.

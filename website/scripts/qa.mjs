@@ -1,7 +1,7 @@
 import { chromium } from '@playwright/test';
 import fs from 'node:fs';
 fs.mkdirSync('qa-results', { recursive: true });
-const b = await chromium.launch({ headless: true });
+const b = await chromium.launch({ headless: true, executablePath: process.env.CHROMIUM_PATH });
 const errors = [];
 const p = await b.newPage();
 p.on('pageerror', (e) => errors.push(String(e)));

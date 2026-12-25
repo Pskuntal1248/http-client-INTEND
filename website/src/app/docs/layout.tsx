@@ -11,9 +11,9 @@ export default async function DocsLayout({ children }: { children: React.ReactNo
   return (
     <Layout
       pageMap={pageMap}
-      docsRepositoryBase="https://github.com/pskuntal1248/http-client-intend/tree/main/website"
+      docsRepositoryBase="https://github.com/pskuntal1248/http-client-intend/tree/intend-release-preview/website"
       navbar={<Navbar logo={<span style={{ fontWeight: 700 }}>Intend Docs</span>} />}
-      footer={<Footer />}
+      footer={<Footer><a href="/download">Download INTEND for desktop →</a></Footer>}
       nextThemes={{ defaultTheme: 'dark' }}
     >
       <div className="intend-docs">{children}</div>

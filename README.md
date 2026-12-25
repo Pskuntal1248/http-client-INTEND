@@ -2,6 +2,14 @@
 
 A local API workspace with a React desktop frontend, Java runtime, Tauri native shell, and separate Next.js website.
 
+## Desktop beta
+
+[Download INTEND 3.0.0-beta.1](https://github.com/Pskuntal1248/http-client-INTEND/releases/tag/desktop-3.0.0-beta.1) for macOS on Apple silicon, Windows x64 or Debian/Ubuntu amd64. Back up existing projects before testing. These test builds lack publisher signing and Apple notarization. Keep system security protections enabled.
+
+The installer includes Java. Python-based analysis requires Python 3 on PATH, and repository tools require Git. Model providers may require an API key. Account sign-in requires a configured service.
+
+Select **Send a sample request**, review the endpoint, then select **Send**. Inspect the response and select **Save changes**. Right-click requests in Collections for rename and deletion.
+
 ## Requirements
 
 - Node.js 20.9+ and npm

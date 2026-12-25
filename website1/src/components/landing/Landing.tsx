@@ -1,35 +1,29 @@
-"use client";
-import React, { useState, useRef, useEffect } from "react";
-import Link from "next/link";
-import { Github } from "lucide-react";
-import { useTheme } from "@/components/theme-provider";
-const TextLink = ({
-  href,
-  children,
-}: {
-  href: string;
-  children: React.ReactNode;
-}) => (
+'use client';
+import React, { useState, useRef, useEffect } from 'react';
+import Link from 'next/link';
+import { Github } from 'lucide-react';
+import { useTheme } from '@/components/theme-provider';
+const TextLink = ({ href, children }: { href: string; children: React.ReactNode }) => (
   <a href={href} target="_blank" rel="noopener noreferrer">
     {children}
   </a>
 );
-const logo = "/logo.png";
-import { mainClip, inspectClip, organizeClip } from "./clips";
-const requestPoster = "/landing/request.png";
-const inspectPoster = "/landing/inspect.png";
-const organizePoster = "/landing/organize.png";
-import { inspectFocus, organizeChapter } from "./featureClips";
-const inspectFocusPoster = "/landing/inspect-focus.jpg";
-const organizeFocusPoster = "/landing/organize-focus.jpg";
-import "./style.css";
-import "./resource-motion.css";
-import "./source-adaptations.css";
-import "./distinct-composition.css";
-import "./website-buttons.css";
-import "./scroll-motion.css";
-import MagnetLines from "./components/MagnetLines";
-import PixelCard from "./components/PixelCard";
+const logo = '/intend-symbol.png';
+import { mainClip, inspectClip, organizeClip } from './clips';
+const requestPoster = '/landing/request.png';
+const inspectPoster = '/landing/inspect.png';
+const organizePoster = '/landing/organize.png';
+import { inspectFocus, organizeChapter } from './featureClips';
+const inspectFocusPoster = '/landing/inspect-focus.jpg';
+const organizeFocusPoster = '/landing/organize-focus.jpg';
+import './style.css';
+import './resource-motion.css';
+import './source-adaptations.css';
+import './distinct-composition.css';
+import './website-buttons.css';
+import './scroll-motion.css';
+import MagnetLines from './components/MagnetLines';
+import PixelCard from './components/PixelCard';
 function useRecording() {
   const video = useRef<HTMLVideoElement>(null),
     root = useRef<HTMLDivElement>(null),
@@ -47,18 +41,14 @@ function useRecording() {
       if (v.requestVideoFrameCallback) id = v.requestVideoFrameCallback(update);
     };
     if (v.requestVideoFrameCallback) id = v.requestVideoFrameCallback(update);
-    const mq = matchMedia("(prefers-reduced-motion: reduce)");
+    const mq = matchMedia('(prefers-reduced-motion: reduce)');
     const stop = () => {
       if (document.hidden || mq.matches) v.pause();
     };
     const observer = new IntersectionObserver(
       ([e]) => {
         if (!e.isIntersecting) v.pause();
-        else if (
-          e.intersectionRatio >= 0.55 &&
-          !userPaused.current &&
-          !mq.matches
-        ) {
+        else if (e.intersectionRatio >= 0.55 && !userPaused.current && !mq.matches) {
           begun.current = true;
           v.play().catch(() => {});
         }
@@ -66,12 +56,12 @@ function useRecording() {
       { threshold: [0, 0.55] },
     );
     if (root.current) observer.observe(root.current);
-    document.addEventListener("visibilitychange", stop);
-    mq.addEventListener("change", stop);
+    document.addEventListener('visibilitychange', stop);
+    mq.addEventListener('change', stop);
     return () => {
       observer.disconnect();
-      document.removeEventListener("visibilitychange", stop);
-      mq.removeEventListener("change", stop);
+      document.removeEventListener('visibilitychange', stop);
+      mq.removeEventListener('change', stop);
       if (id) v.cancelVideoFrameCallback(id);
     };
   }, []);
@@ -99,24 +89,13 @@ function useRecording() {
     }
   };
   const events = {
-    onTimeUpdate: (e: React.SyntheticEvent<HTMLVideoElement>) =>
-      T(e.currentTarget.currentTime),
+    onTimeUpdate: (e: React.SyntheticEvent<HTMLVideoElement>) => T(e.currentTarget.currentTime),
     onPlay: () => P(true),
     onPause: () => P(false),
     onEnded: () => P(false),
     onError: () => E(true),
   };
-  return {
-    video,
-    root,
-    time,
-    playing,
-    error,
-    toggle,
-    seek,
-    events,
-    resetError: () => E(false),
-  };
+  return { video, root, time, playing, error, toggle, seek, events, resetError: () => E(false) };
 }
 function Film({
   src,
@@ -149,7 +128,7 @@ function Film({
     return () => clearTimeout(t);
   }, [ready, m.error, attempt]);
   return (
-    <div ref={m.root} className={"film " + (large ? "large-film" : "")}>
+    <div ref={m.root} className={'film ' + (large ? 'large-film' : '')}>
       <div className="film-media" data-ready={ready}>
         <video
           key={attempt}
@@ -167,19 +146,10 @@ function Film({
           onPlaying={() => R(true)}
         />
         {!ready && !m.error && !slow && (
-          <div
-            className="film-loading"
-            role="status"
-            aria-label="Loading product demo"
-          >
+          <div className="film-loading" role="status" aria-label="Loading product demo">
             <div className="loading-mark" aria-hidden="true">
               {Array.from({ length: 240 }, (_, i) => (
-                <span
-                  key={i}
-                  style={{
-                    animationDelay: `${(((i * 73) % 240) / 240) * 2.4}s`,
-                  }}
-                />
+                <span key={i} style={{ animationDelay: `${(((i * 73) % 240) / 240) * 2.4}s` }} />
               ))}
             </div>
             <span className="sr-only">Loading the workspace film</span>
@@ -188,9 +158,7 @@ function Film({
         {(m.error || slow) && !ready && (
           <div className="film-fallback" role="status">
             <p>
-              {m.error
-                ? "The film could not load."
-                : "The film is taking longer than expected."}
+              {m.error ? 'The film could not load.' : 'The film is taking longer than expected.'}
             </p>
             <button onClick={retry}>Retry film →</button>
             <a href={src} target="_blank" rel="noopener noreferrer">
@@ -200,7 +168,7 @@ function Film({
         )}
       </div>
       <button className="recording-toggle" onClick={m.toggle}>
-        {m.playing ? "Pause film" : "Play film"}
+        {m.playing ? 'Pause film' : 'Play film'}
       </button>
     </div>
   );
@@ -208,48 +176,45 @@ function Film({
 
 const featureStories = [
   {
-    title: "The answer is in the details.",
-    intro: "The request has returned. Now inspect the result.",
+    title: 'The answer is in the details.',
+    intro: 'The request has returned. Now inspect the result.',
     src: inspectFocus,
     poster: inspectFocusPoster,
-    label: "Response search recording",
+    label: 'Response search recording',
     actions: [
       {
         at: 0.6,
-        label: "Read the result",
-        detail: "The JSON response appears with its status and timing.",
+        label: 'Read the result',
+        detail: 'The JSON response appears with its status and timing.',
       },
       {
         at: 1.3,
-        label: "Find active",
-        detail:
-          "The search field contains active. Its match is highlighted in the JSON.",
+        label: 'Find active',
+        detail: 'The search field contains active. Its match is highlighted in the JSON.',
       },
       {
         at: 2.6,
-        label: "Clear the search",
-        detail: "The search clears. The response stays in place.",
+        label: 'Clear the search',
+        detail: 'The search clears. The response stays in place.',
       },
     ],
   },
   {
-    title: "One call leads to another.",
-    intro: "Collections beside the request. Open tabs across the workbench.",
+    title: 'One call leads to another.',
+    intro: 'Collections beside the request. Open tabs across the workbench.',
     src: organizeChapter,
     poster: organizeFocusPoster,
-    label: "Request organization recording",
+    label: 'Request organization recording',
     actions: [
       {
         at: 0,
-        label: "Create project",
-        detail:
-          "The POST create request is selected in the collection and open in a tab.",
+        label: 'Create project',
+        detail: 'The POST create request is selected in the collection and open in a tab.',
       },
       {
         at: 2.5,
-        label: "List projects",
-        detail:
-          "The GET list request becomes active. The create request stays beside it.",
+        label: 'List projects',
+        detail: 'The GET list request becomes active. The create request stays beside it.',
       },
     ],
   },
@@ -261,13 +226,13 @@ function useSectionReveal<T extends HTMLElement>() {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    el.classList.add("reveal-armed");
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    el.classList.add('reveal-armed');
     const o = new IntersectionObserver(
       (es) => {
         for (const e of es)
           if (e.isIntersecting) {
-            el.classList.add("is-shown");
+            el.classList.add('is-shown');
             o.disconnect();
             break;
           }
@@ -296,7 +261,7 @@ function Reveal({ children }: { children: React.ReactNode }) {
     return () => o.disconnect();
   }, []);
   return (
-    <div ref={root} className={"t-stagger " + (shown ? "is-shown" : "")}>
+    <div ref={root} className={'t-stagger ' + (shown ? 'is-shown' : '')}>
       {children}
     </div>
   );
@@ -305,39 +270,37 @@ function FlowScene() {
   const root = useRef<HTMLElement>(null),
     begun = useRef(false);
   const sr = useSectionReveal<HTMLElement>();
-  const [name, N] = useState("launch"),
+  const [name, N] = useState('launch'),
     [step, S] = useState(0),
     [playing, P] = useState(false),
     [visible, V] = useState(false),
     [ready, R] = useState(false),
     [reduced, D] = useState(false),
-    [env, E] = useState("local"),
+    [env, E] = useState('local'),
     [tick, T] = useState(0),
     [expected, X] = useState(200);
-  const word = "launch";
+  const word = 'launch';
   useEffect(() => {
-    const q = matchMedia("(prefers-reduced-motion: reduce)");
+    const q = matchMedia('(prefers-reduced-motion: reduce)');
     const sync = () => {
       D(q.matches);
       R(true);
       if (q.matches) P(false);
     };
     sync();
-    q.addEventListener("change", sync);
-    const o = new IntersectionObserver(([e]) => V(e.isIntersecting), {
-      threshold: 0.35,
-    });
+    q.addEventListener('change', sync);
+    const o = new IntersectionObserver(([e]) => V(e.isIntersecting), { threshold: 0.35 });
     if (root.current) o.observe(root.current);
     return () => {
       o.disconnect();
-      q.removeEventListener("change", sync);
+      q.removeEventListener('change', sync);
     };
   }, []);
   useEffect(() => {
     if (ready && visible && !begun.current) {
       begun.current = true;
       if (!reduced) {
-        N("");
+        N('');
         P(true);
       }
     }
@@ -350,12 +313,12 @@ function FlowScene() {
           N(word.slice(0, tick + 1));
           T(tick + 1);
         } else if (step === 0) {
-          E("staging");
+          E('staging');
           S(1);
         } else if (step < 4) S(step + 1);
         else {
-          N("");
-          E("local");
+          N('');
+          E('local');
           S(0);
           T(0);
           X(200);
@@ -371,16 +334,15 @@ function FlowScene() {
     },
     replay = () => {
       begun.current = true;
-      N("");
-      E("local");
+      N('');
+      E('local');
       S(0);
       T(0);
       X(200);
       P(true);
     };
-  const slug = name.toLowerCase().replace(/[^a-z0-9-]/g, "") || "untitled",
-    base =
-      env === "local" ? "http://localhost:8787" : "https://api.example.test";
+  const slug = name.toLowerCase().replace(/[^a-z0-9-]/g, '') || 'untitled',
+    base = env === 'local' ? 'http://localhost:8787' : 'https://api.example.test';
   return (
     <section
       ref={(el) => {
@@ -401,8 +363,8 @@ function FlowScene() {
           <em>All the way through.</em>
         </h2>
         <p className="t-stagger-line t-stagger-line--2">
-          The name becomes part of the request. Resolve it, capture the returned
-          ID, then check the result. Watch it happen, or make it yours.
+          The name becomes part of the request. Resolve it, capture the returned ID, then check the
+          result. Watch it happen, or make it yours.
         </p>
       </Reveal>
       <div className="flow-composition">
@@ -424,7 +386,7 @@ function FlowScene() {
           <div className="flow-environments">
             <span>Environment</span>
             <div>
-              {["local", "staging"].map((x) => (
+              {['local', 'staging'].map((x) => (
                 <button
                   key={x}
                   aria-pressed={env === x}
@@ -434,7 +396,7 @@ function FlowScene() {
                     S(2);
                   }}
                 >
-                  {x} {env === x ? "✓" : "→"}
+                  {x} {env === x ? '✓' : '→'}
                 </button>
               ))}
             </div>
@@ -459,7 +421,7 @@ function FlowScene() {
           </div>
           <div className="flow-ready">
             <i />
-            {step >= 2 ? "Example ready" : "Preparing example"}
+            {step >= 2 ? 'Example ready' : 'Preparing example'}
             <span>Local illustration</span>
           </div>
         </div>
@@ -475,8 +437,8 @@ function FlowScene() {
           >
             <span>03</span> Capture the ID →
           </button>
-          <code className="swap" key={step >= 3 ? "captured" : "waiting"}>
-            {step >= 3 ? "project_" + slug : "Waiting for the example response"}
+          <code className="swap" key={step >= 3 ? 'captured' : 'waiting'}>
+            {step >= 3 ? 'project_' + slug : 'Waiting for the example response'}
           </code>
         </div>
         <div className="rv rv-2">
@@ -489,15 +451,12 @@ function FlowScene() {
           >
             <span>04</span> Check the result →
           </button>
-          <code
-            className="swap"
-            key={step >= 4 ? (expected === 200 ? "pass" : "fail") : "pending"}
-          >
+          <code className="swap" key={step >= 4 ? (expected === 200 ? 'pass' : 'fail') : 'pending'}>
             {step >= 4
               ? expected === 200
-                ? "✓ Status 200 · ID captured"
-                : "× Expected 200 · received 422"
-              : "Ready after capture"}
+                ? '✓ Status 200 · ID captured'
+                : '× Expected 200 · received 422'
+              : 'Ready after capture'}
           </code>
           <button
             className="fixture-toggle"
@@ -507,23 +466,23 @@ function FlowScene() {
               X(expected === 200 ? 422 : 200);
             }}
           >
-            Use {expected === 200 ? "422" : "200"} fixture
+            Use {expected === 200 ? '422' : '200'} fixture
           </button>
         </div>
       </div>
       <div className="scene-bottom rv rv-2">
         <span>
           {reduced
-            ? "Reduced motion. Autoplay is off."
+            ? 'Reduced motion. Autoplay is off.'
             : playing
               ? visible
-                ? "Typing, resolving and checking on a loop"
-                : "Paused offscreen"
-              : "Your values. Your control."}
+                ? 'Typing, resolving and checking on a loop'
+                : 'Paused offscreen'
+              : 'Your values. Your control.'}
         </span>
         <div>
           <button onClick={() => (playing ? P(false) : replay())}>
-            {playing ? "Pause" : "Replay example"} {playing ? "Ⅱ" : "↻"}
+            {playing ? 'Pause' : 'Replay example'} {playing ? 'Ⅱ' : '↻'}
           </button>
           <button onClick={take}>Take over →</button>
         </div>
@@ -535,27 +494,27 @@ function CapabilityNotes() {
   const [open, S] = useState(0);
   const rows = [
     [
-      "The request speaks its own language.",
-      "HTTP and GraphQL editors, plus text WebSocket and SSE surfaces in development. gRPC is planned.",
+      'The request speaks its own language.',
+      'Choose HTTP, GraphQL, gRPC, WebSocket, SSE, MQTT, Socket.IO or an AI model request. Each opens its own editor.',
     ],
     [
-      "Context stays with the work.",
-      "Projects, collections and environment variables are stored locally. Current exchange uses JSON files, not Git directory sync.",
+      'Context stays with the work.',
+      'Switch environments to run the same request against a local API or staging server.',
     ],
     [
-      "Expected results become checks.",
-      "Declarative assertions and a bounded collection runner are in development. A fixture pass is not native or Java release verification.",
+      'Expected results become checks.',
+      'Add checks for response status, headers and JSON fields. Run a collection to see which requests pass.',
     ],
     [
-      "A starting point, not a blank page.",
-      "Narrow cURL, Postman and OpenAPI JSON import paths are present. Full-fidelity migration, ZIP and Bruno import are not implemented.",
+      'A starting point, not a blank page.',
+      'Preview a cURL command, Postman or Insomnia collection, or OpenAPI document before importing it.',
     ],
   ];
   return (
     <section className="capability-notes" id="details">
       <div className="scene-top">
         <span>04 / UNDER THE HOOD</span>
-        <span>DEVELOPMENT, IN PLAIN WORDS</span>
+        <span>DESKTOP BETA</span>
       </div>
       <h2>
         Less ceremony.
@@ -565,13 +524,10 @@ function CapabilityNotes() {
       <div className="capability-list">
         {rows.map(([title, body], i) => (
           <article key={title}>
-            <button
-              aria-expanded={open === i}
-              onClick={() => S(open === i ? -1 : i)}
-            >
+            <button aria-expanded={open === i} onClick={() => S(open === i ? -1 : i)}>
               <span>0{i + 1}</span>
               <h3>{title}</h3>
-              <b>{open === i ? "−" : "+"}</b>
+              <b>{open === i ? '−' : '+'}</b>
             </button>
             {open === i && <p>{body}</p>}
           </article>
@@ -587,17 +543,15 @@ function useSceneCycle(length: number, delay = 2200) {
     [visible, V] = useState(false),
     [reduced, R] = useState(false);
   useEffect(() => {
-    const q = matchMedia("(prefers-reduced-motion: reduce)"),
+    const q = matchMedia('(prefers-reduced-motion: reduce)'),
       sync = () => R(q.matches);
     sync();
-    q.addEventListener("change", sync);
-    const o = new IntersectionObserver(([e]) => V(e.isIntersecting), {
-      threshold: 0.35,
-    });
+    q.addEventListener('change', sync);
+    const o = new IntersectionObserver(([e]) => V(e.isIntersecting), { threshold: 0.35 });
     if (root.current) o.observe(root.current);
     return () => {
       o.disconnect();
-      q.removeEventListener("change", sync);
+      q.removeEventListener('change', sync);
     };
   }, []);
   useEffect(() => {
@@ -632,21 +586,21 @@ function SlideTabs({
     pill = useRef<HTMLSpanElement>(null);
   useEffect(() => {
     const move = (animate: boolean) => {
-      const t = bar.current?.querySelectorAll("button")[value],
+      const t = bar.current?.querySelectorAll('button')[value],
         p = pill.current;
       if (!t || !p) return;
-      if (!animate) p.style.transition = "none";
+      if (!animate) p.style.transition = 'none';
       p.style.transform = `translateX(${t.offsetLeft}px)`;
       p.style.width = `${t.offsetWidth}px`;
       if (!animate) {
         void p.offsetWidth;
-        p.style.transition = "";
+        p.style.transition = '';
       }
     };
     move(true);
     const f = () => move(false);
-    window.addEventListener("resize", f);
-    return () => window.removeEventListener("resize", f);
+    window.addEventListener('resize', f);
+    return () => window.removeEventListener('resize', f);
   }, [value]);
   return (
     <div className="bento-tabs" ref={bar}>
@@ -666,7 +620,7 @@ function EvidenceFilm({ index }: { index: number }) {
   return (
     <div className="evidence-film">
       <button aria-expanded={open} onClick={() => O(!open)}>
-        {open ? "Hide" : "See"} the actual recording {open ? "−" : "↗"}
+        {open ? 'Hide' : 'See'} the actual recording {open ? '−' : '↗'}
       </button>
       {open && (
         <div ref={m.root}>
@@ -688,7 +642,7 @@ function EvidenceFilm({ index }: { index: number }) {
               </button>
             ))}
           </div>
-          <p>Actual browser development recording · Local fixture</p>
+          <p>Workspace recording · Local server</p>
         </div>
       )}
     </div>
@@ -697,18 +651,16 @@ function EvidenceFilm({ index }: { index: number }) {
 function SearchCard() {
   const m = useSceneCycle(4, 1800),
     [custom, Q] = useState<string | null>(null);
-  const terms = ["", "act", "active", ""],
+  const terms = ['', 'act', 'active', ''],
     term = custom ?? terms[m.index],
     entries = [
-      ["id", "prj_001"],
-      ["name", "INTEND workspace"],
-      ["status", "active"],
-      ["requests", "24"],
+      ['id', 'prj_001'],
+      ['name', 'INTEND workspace'],
+      ['status', 'active'],
+      ['requests', '24'],
     ],
     matches = term
-      ? entries.filter((x) =>
-          x.join(" ").toLowerCase().includes(term.toLowerCase()),
-        ).length
+      ? entries.filter((x) => x.join(' ').toLowerCase().includes(term.toLowerCase())).length
       : 0;
   const highlight = (value: string) => {
     const at = value.toLowerCase().indexOf(term.toLowerCase());
@@ -737,7 +689,7 @@ function SearchCard() {
           <span>10 ms · 230 B</span>
         </div>
         <label htmlFor="json-search">
-          Find in response <span>{term ? matches + " matches" : "JSON"}</span>
+          Find in response <span>{term ? matches + ' matches' : 'JSON'}</span>
         </label>
         <div className="search-field">
           <span>⌕</span>
@@ -758,22 +710,21 @@ function SearchCard() {
             aria-label="Clear JSON search"
             onClick={() => {
               m.stop();
-              Q("");
+              Q('');
             }}
           >
             ×
           </button>
         </div>
         <pre>
-          {"{\n"}
+          {'{\n'}
           {entries.map(([k, v], i) => (
             <React.Fragment key={k}>
               <span
                 className={
-                  term &&
-                  [k, v].join(" ").toLowerCase().includes(term.toLowerCase())
-                    ? "matched-line"
-                    : ""
+                  term && [k, v].join(' ').toLowerCase().includes(term.toLowerCase())
+                    ? 'matched-line'
+                    : ''
                 }
               >
                 <i>{i + 1}</i>
@@ -781,21 +732,17 @@ function SearchCard() {
                 {highlight(k)}
                 {'": "'}
                 {highlight(v)}
-                {'"' + (i < entries.length - 1 ? "," : "")}
+                {'"' + (i < entries.length - 1 ? ',' : '')}
               </span>
-              {"\n"}
+              {'\n'}
             </React.Fragment>
           ))}
-          {"}"}
+          {'}'}
         </pre>
       </div>
       <div className="card-controls">
         <span>
-          {m.reduced
-            ? "Motion off"
-            : m.auto
-              ? "Searching automatically"
-              : "Manual search"}
+          {m.reduced ? 'Motion off' : m.auto ? 'Searching automatically' : 'Manual search'}
         </span>
         <button
           onClick={() => {
@@ -803,7 +750,7 @@ function SearchCard() {
             m.toggle();
           }}
         >
-          {m.auto ? "Pause" : "Animate"} →
+          {m.auto ? 'Pause' : 'Animate'} →
         </button>
       </div>
       <EvidenceFilm index={0} />
@@ -813,14 +760,9 @@ function SearchCard() {
 function CollectionCard() {
   const m = useSceneCycle(3, 2600),
     requests = [
-      ["POST", "Create project", "/projects", '{\n  "name": "Launch"\n}'],
-      ["GET", "List projects", "/projects", "Accept: application/json"],
-      [
-        "GET",
-        "Project detail",
-        "/projects/prj_001",
-        "Authorization: Bearer {{TOKEN}}",
-      ],
+      ['POST', 'Create project', '/projects', '{\n  "name": "Launch"\n}'],
+      ['GET', 'List projects', '/projects', 'Accept: application/json'],
+      ['GET', 'Project detail', '/projects/prj_001', 'Authorization: Bearer {{TOKEN}}'],
     ],
     r = requests[m.index];
   return (
@@ -832,11 +774,7 @@ function CollectionCard() {
         <div className="collection-tree">
           <span>⌄ Project API</span>
           {requests.map((x, i) => (
-            <button
-              key={x[1]}
-              aria-pressed={m.index === i}
-              onClick={() => m.choose(i)}
-            >
+            <button key={x[1]} aria-pressed={m.index === i} onClick={() => m.choose(i)}>
               <b>{x[0]}</b>
               {x[1]}
             </button>
@@ -845,11 +783,7 @@ function CollectionCard() {
         <div className="collection-editor">
           <div className="mini-open-tabs">
             {requests.slice(0, 2).map((x, i) => (
-              <button
-                key={x[1]}
-                aria-pressed={m.index === i}
-                onClick={() => m.choose(i)}
-              >
+              <button key={x[1]} aria-pressed={m.index === i} onClick={() => m.choose(i)}>
                 {x[1]}
               </button>
             ))}
@@ -864,13 +798,9 @@ function CollectionCard() {
       </div>
       <div className="card-controls">
         <span>
-          {m.reduced
-            ? "Motion off"
-            : m.auto
-              ? "Moving through the collection"
-              : "Your selection"}
+          {m.reduced ? 'Motion off' : m.auto ? 'Moving through the collection' : 'Your selection'}
         </span>
-        <button onClick={m.toggle}>{m.auto ? "Pause" : "Animate"} →</button>
+        <button onClick={m.toggle}>{m.auto ? 'Pause' : 'Animate'} →</button>
       </div>
       <EvidenceFilm index={1} />
     </article>
@@ -883,22 +813,18 @@ function ProtocolCard() {
       <div className="bento-eyebrow">04 / COMPOSE</div>
       <h3>The right language.</h3>
       <p>A different shape for a different call.</p>
-      <SlideTabs
-        items={["HTTP", "GraphQL"]}
-        value={m.index}
-        onChange={m.choose}
-      />
+      <SlideTabs items={['HTTP', 'GraphQL']} value={m.index} onChange={m.choose} />
       <div className="protocol-code" key={m.index}>
-        <span>{m.index ? "POST /graphql" : "GET /projects"}</span>
+        <span>{m.index ? 'POST /graphql' : 'GET /projects'}</span>
         <pre>
           {m.index
-            ? "query Projects {\n  projects {\n    id\n    name\n  }\n}"
-            : "Accept: application/json\nAuthorization: Bearer\n  {{TOKEN}}"}
+            ? 'query Projects {\n  projects {\n    id\n    name\n  }\n}'
+            : 'Accept: application/json\nAuthorization: Bearer\n  {{TOKEN}}'}
         </pre>
       </div>
       <div className="card-controls">
         <span>Illustrative editor</span>
-        <button onClick={m.toggle}>{m.auto ? "Pause" : "Animate"} →</button>
+        <button onClick={m.toggle}>{m.auto ? 'Pause' : 'Animate'} →</button>
       </div>
     </article>
   );
@@ -906,20 +832,13 @@ function ProtocolCard() {
 function CheckCard() {
   const m = useSceneCycle(3, 2300);
   return (
-    <article
-      ref={m.root}
-      className={"bento-card check-card check-state-" + m.index}
-    >
+    <article ref={m.root} className={'bento-card check-card check-state-' + m.index}>
       <div className="bento-eyebrow">05 / VERIFY</div>
       <h3>Evidence over guesswork.</h3>
       <p>Change the result. The check responds.</p>
       <div className="check-orbit">
         <span className="check-orbit-ring" />
-        <span
-          key={m.index}
-          data-state={m.index === 1 ? "in" : "out"}
-          className="t-success-check"
-        >
+        <span key={m.index} data-state={m.index === 1 ? 'in' : 'out'} className="t-success-check">
           <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
             <path
               d="M12 24L21 33L37 15"
@@ -930,34 +849,18 @@ function CheckCard() {
             />
           </svg>
         </span>
-        {m.index !== 1 && <b>{m.index === 0 ? "…" : "×"}</b>}
+        {m.index !== 1 && <b>{m.index === 0 ? '…' : '×'}</b>}
       </div>
       <div className="check-verdict" role="status">
-        {
-          [
-            "Waiting for the response",
-            "2 checks passed",
-            "Status check failed",
-          ][m.index]
-        }
+        {['Waiting for the response', '2 checks passed', 'Status check failed'][m.index]}
         <span>
-          {
-            [
-              "No result yet",
-              "200 OK · ID exists",
-              "Expected 200 · received 422",
-            ][m.index]
-          }
+          {['No result yet', '200 OK · ID exists', 'Expected 200 · received 422'][m.index]}
         </span>
       </div>
-      <SlideTabs
-        items={["Pending", "Pass", "Fail"]}
-        value={m.index}
-        onChange={m.choose}
-      />
+      <SlideTabs items={['Pending', 'Pass', 'Fail']} value={m.index} onChange={m.choose} />
       <div className="card-controls">
         <span>Local fixture</span>
-        <button onClick={m.toggle}>{m.auto ? "Pause" : "Animate"} →</button>
+        <button onClick={m.toggle}>{m.auto ? 'Pause' : 'Animate'} →</button>
       </div>
     </article>
   );
@@ -975,27 +878,27 @@ function MotionCard({
   return (
     <article
       ref={m.root}
-      className={"motion-card art-" + kind + " phase-" + m.index}
-      data-motion={m.auto && !m.reduced && m.visible ? "playing" : "paused"}
+      className={'motion-card art-' + kind + ' phase-' + m.index}
+      data-motion={m.auto && !m.reduced && m.visible ? 'playing' : 'paused'}
     >
       <div className="art-label">
         <span>{label}</span>
         <span aria-hidden="true">↗</span>
       </div>
-      {typeof children === "function" ? children(m.index) : children}
+      {typeof children === 'function' ? children(m.index) : children}
       <button
         className="art-pause"
-        aria-label={(m.auto ? "Pause " : "Play ") + label + " animation"}
+        aria-label={(m.auto ? 'Pause ' : 'Play ') + label + ' animation'}
         onClick={m.toggle}
       >
-        {m.auto ? "Ⅱ" : "▷"}
+        {m.auto ? 'Ⅱ' : '▷'}
       </button>
     </article>
   );
 }
 function BentoSection() {
   const m = useSceneCycle(2, 3000),
-    [mode, M] = useState<"orbit" | "attract">("orbit"),
+    [mode, M] = useState<'orbit' | 'attract'>('orbit'),
     [pulse, P] = useState(true);
   return (
     <section className="distinct-section" id="features">
@@ -1048,32 +951,24 @@ function BentoSection() {
               <p>Collections and tabs keep the next call close.</p>
             </div>
             <div className="direction-controls">
-              <button
-                aria-pressed={mode === "orbit"}
-                onClick={() => M("orbit")}
-              >
+              <button aria-pressed={mode === 'orbit'} onClick={() => M('orbit')}>
                 Orbit
               </button>
-              <button
-                aria-pressed={mode === "attract"}
-                onClick={() => M("attract")}
-              >
+              <button aria-pressed={mode === 'attract'} onClick={() => M('attract')}>
                 Draw in
               </button>
               <button
-                aria-label={
-                  m.auto ? "Pause ambient field" : "Play ambient field"
-                }
+                aria-label={m.auto ? 'Pause ambient field' : 'Play ambient field'}
                 onClick={m.toggle}
               >
-                {m.auto ? "Ⅱ" : "▷"}
+                {m.auto ? 'Ⅱ' : '▷'}
               </button>
             </div>
           </div>
         </article>
         <article className="pixel-study">
           <PixelCard
-            colors={["#8c2826", "#cf332c", "#ff6457"]}
+            colors={['#8c2826', '#cf332c', '#ff6457']}
             gap={9}
             pixelSize={2.4}
             speed={14}
@@ -1091,12 +986,10 @@ function BentoSection() {
               <div className="study-meta">
                 <span>02 / READ THE RESPONSE</span>
                 <button
-                  aria-label={
-                    pulse ? "Pause pixel motion" : "Play pixel motion"
-                  }
+                  aria-label={pulse ? 'Pause pixel motion' : 'Play pixel motion'}
                   onClick={() => P(!pulse)}
                 >
-                  {pulse ? "Ⅱ" : "▷"}
+                  {pulse ? 'Ⅱ' : '▷'}
                 </button>
               </div>
               <div className="aperture-art" aria-hidden="true">
@@ -1129,19 +1022,19 @@ function BentoSection() {
         <span>BUILT WITH INTENT.</span>
       </div>
       <p className="distinct-credit">
-        Visual metaphors for organizing requests and inspecting responses. Built
-        with React Bits Magnet Lines and Pixel Card; not live API data.
+        Visual metaphors for organizing requests and inspecting responses. Built with React Bits
+        Magnet Lines and Pixel Card; not live API data.
       </p>
     </section>
   );
 }
 function ContextSection() {
   const m = useSceneCycle(2, 2800),
-    [project, P] = useState("Project API"),
+    [project, P] = useState('Project API'),
     [saved, S] = useState(false);
   const sr = useSectionReveal<HTMLElement>();
-  const env = m.index ? "staging" : "local",
-    base = m.index ? "https://api.example.test" : "http://localhost:8787";
+  const env = m.index ? 'staging' : 'local',
+    base = m.index ? 'https://api.example.test' : 'http://localhost:8787';
   return (
     <section ref={sr} className="context-section" id="context">
       <div className="scene-top rv">
@@ -1155,17 +1048,14 @@ function ContextSection() {
           <em>The same request.</em>
         </h2>
         <p className="rv rv-1">
-          Keep the work grouped by project. Use an environment variable where
-          the destination changes. The request itself keeps its place.
+          Keep the work grouped by project. Use an environment variable where the destination
+          changes. The request itself keeps its place.
         </p>
       </div>
-      <div
-        ref={m.root as React.RefObject<HTMLDivElement>}
-        className="context-workspace rv rv-1"
-      >
+      <div ref={m.root as React.RefObject<HTMLDivElement>} className="context-workspace rv rv-1">
         <div className="context-sidebar">
           <span>WORKSPACES</span>
-          {["Project API", "Personal experiments"].map((x) => (
+          {['Project API', 'Personal experiments'].map((x) => (
             <button
               aria-pressed={project === x}
               onClick={() => {
@@ -1193,11 +1083,7 @@ function ContextSection() {
             <span className="swap" key={project}>
               {project}
             </span>
-            <SlideTabs
-              items={["local", "staging"]}
-              value={m.index}
-              onChange={m.choose}
-            />
+            <SlideTabs items={['local', 'staging']} value={m.index} onChange={m.choose} />
           </div>
           <div className="variable-row">
             <span>VARIABLE</span>
@@ -1206,7 +1092,7 @@ function ContextSection() {
             <code key={env}>{base}</code>
           </div>
           <p className="context-request">
-            GET {"{{BASE_URL}}"}/projects <span>↓</span>
+            GET {'{{BASE_URL}}'}/projects <span>↓</span>
           </p>
           <div className="context-resolved" key={env}>
             <b>GET</b>
@@ -1214,16 +1100,14 @@ function ContextSection() {
           </div>
           <div className="context-actions">
             <button onClick={() => S(!saved)}>
-              <span className="swap" key={saved ? "saved" : "unsaved"}>
-                {saved ? "✓ Example saved" : "Save this example"}
-              </span>{" "}
+              <span className="swap" key={saved ? 'saved' : 'unsaved'}>
+                {saved ? '✓ Example saved' : 'Save this example'}
+              </span>{' '}
               →
             </button>
-            <span>
-              {saved ? "Local page state only" : env + " · No request sent"}
-            </span>
+            <span>{saved ? 'Local page state only' : env + ' · No request sent'}</span>
             <button onClick={m.toggle}>
-              {m.auto ? "Pause animation" : "Animate environments"}
+              {m.auto ? 'Pause animation' : 'Animate environments'}
             </button>
           </div>
         </div>
@@ -1232,25 +1116,20 @@ function ContextSection() {
         <article>
           <span>01</span>
           <h3>Local by design.</h3>
-          <p>
-            Projects, collections and environments stay together in the
-            development workspace.
-          </p>
+          <p>Projects, collections and environments stay together on your device.</p>
         </article>
         <article>
           <span>02</span>
           <h3>Nothing sent by surprise.</h3>
           <p>
-            This website only illustrates resolution. It does not contact the
-            destination shown.
+            This website only illustrates resolution. It does not contact the destination shown.
           </p>
         </article>
         <article>
           <span>03</span>
-          <h3>Share files, not claims.</h3>
+          <h3>Export a collection.</h3>
           <p>
-            Current exchange is JSON files. Git directory sync is planned, not
-            presented as finished.
+            Check for private values before sharing an exported JSON file.
           </p>
         </article>
       </div>
@@ -1262,17 +1141,15 @@ function ImportSection() {
       "curl -X GET 'https://api.example.test/projects' -H 'Accept: application/json'",
     ),
     [parsed, P] = useState(false),
-    [error, E] = useState("");
-  const url = command.match(/https?:[^\s'"]+/)?.[0] ?? "",
-    method =
-      command.match(/-X\s+(GET|POST|PUT|PATCH|DELETE)/i)?.[1]?.toUpperCase() ??
-      "GET";
+    [error, E] = useState('');
+  const url = command.match(/https?:[^\s'"]+/)?.[0] ?? '',
+    method = command.match(/-X\s+(GET|POST|PUT|PATCH|DELETE)/i)?.[1]?.toUpperCase() ?? 'GET';
   const parse = () => {
-    if (!command.trim().startsWith("curl ") || !url) {
-      E("Use a cURL command with an HTTP or HTTPS URL.");
+    if (!command.trim().startsWith('curl ') || !url) {
+      E('Use a cURL command with an HTTP or HTTPS URL.');
       P(false);
     } else {
-      E("");
+      E('');
       P(true);
     }
   };
@@ -1290,17 +1167,16 @@ function ImportSection() {
             <em>blank request.</em>
           </h2>
           <p>
-            A familiar command can become a useful starting point. Review the
-            method, URL and headers before it becomes part of your workspace.
+            A familiar command can become a useful starting point. Review the method, URL and
+            headers before it becomes part of your workspace.
           </p>
           <div className="format-tags">
-            <span>cURL</span>
-            <span>Postman</span>
-            <span>OpenAPI JSON</span>
+            {Object.entries({curl:'cURL',postman:'Postman',insomnia:'Insomnia',openapiinitiative:'OpenAPI'}).map(([id,name]) => (
+              <span key={id}><i aria-hidden="true" style={{maskImage:'url(/landing/'+id+'.svg)'}} />{name}</span>
+            ))}
           </div>
           <small>
-            Narrow import paths are in development. Full-fidelity migration, ZIP
-            and Bruno import are not implemented.
+            Review the import preview for unsupported fields before saving.
           </small>
         </div>
         <div className="import-machine">
@@ -1315,87 +1191,43 @@ function ImportSection() {
             onChange={(e) => {
               C(e.target.value);
               P(false);
-              E("");
+              E('');
             }}
             spellCheck={false}
           />
-          <button
-            className="parse-command"
-            onClick={parsed ? () => P(false) : parse}
-          >
-            {parsed ? "Edit the command" : "Read this command"} →
+          <button className="parse-command" onClick={parsed ? () => P(false) : parse}>
+            {parsed ? 'Edit the command' : 'Read this command'} →
           </button>
           {error && (
             <p className="parse-error" role="alert">
               {error}
             </p>
           )}
-          <div className={"parsed-fields " + (parsed ? "is-parsed" : "")}>
+          <div className={'parsed-fields ' + (parsed ? 'is-parsed' : '')}>
             <div>
               <span>METHOD</span>
-              <b>{parsed ? method : "−"}</b>
+              <b>{parsed ? method : '−'}</b>
             </div>
             <div>
               <span>DESTINATION</span>
-              <code>{parsed ? url : "Waiting for a command"}</code>
+              <code>{parsed ? url : 'Waiting for a command'}</code>
             </div>
             <div>
               <span>HEADER</span>
               <code>
                 {parsed
-                  ? command.includes("Accept: application/json")
-                    ? "Accept: application/json"
-                    : "No recognized Accept header"
-                  : "−"}
+                  ? command.includes('Accept: application/json')
+                    ? 'Accept: application/json'
+                    : 'No recognized Accept header'
+                  : '−'}
               </code>
             </div>
           </div>
           <p>
-            Simple website parser, not the product importer. It reads the method
-            and URL plus the example Accept header. Nothing is sent or saved to
-            an API workspace.
+            Simple website parser, not the product importer. It reads the method and URL plus the
+            example Accept header. Nothing is sent or saved to an API workspace.
           </p>
         </div>
-      </div>
-    </section>
-  );
-}
-function DevelopmentPath() {
-  const [stage, S] = useState(0);
-  const rows = [
-    [
-      "In the development source",
-      "HTTP and GraphQL editing, local projects, collections, environments, response viewing and bounded checks. Films on this page show that browser development interface.",
-    ],
-    [
-      "Before a native release",
-      "The Java-backed Tauri rebuild, native packaging and release verification remain ahead. There is no rebuilt installer on this page.",
-    ],
-    [
-      "Further ahead",
-      "Git directory sync, deeper response tools and outbound AI-context review are planned or prototype work. They are not represented as completed here.",
-    ],
-  ];
-  return (
-    <section className="development-path">
-      <span className="eyebrow">AN HONEST VIEW OF THE PROJECT</span>
-      <h2>
-        A clear direction.
-        <br />
-        <em>A visible work in progress.</em>
-      </h2>
-      <div className="development-rail">
-        {rows.map(([title, body], i) => (
-          <button key={title} aria-pressed={stage === i} onClick={() => S(i)}>
-            <span>0{i + 1}</span>
-            <strong>{title}</strong>
-            <i>{stage === i ? "↓" : "→"}</i>
-          </button>
-        ))}
-      </div>
-      <div className="development-panel" key={stage}>
-        <span>0{stage + 1} / STATUS</span>
-        <p>{rows[stage][1]}</p>
       </div>
     </section>
   );
@@ -1404,13 +1236,10 @@ export function Landing() {
   const [faq, F] = useState(-1),
     [menu, M] = useState(false);
   const { theme, toggleTheme } = useTheme();
-  const dark = theme === "dark";
+  const dark = theme === 'dark';
   return (
     <>
-      <div
-        className="intend-site direction-two"
-        data-theme={dark ? "dark" : "light"}
-      >
+      <div className="intend-site direction-two" data-theme={dark ? 'dark' : 'light'}>
         <nav className="site-nav" aria-label="Page navigation">
           <Link href="/" className="brand" aria-label="INTEND home">
             <img src={logo} alt="" />
@@ -1423,9 +1252,9 @@ export function Landing() {
             aria-controls="landing-nav-links"
             onClick={() => M(!menu)}
           >
-            {menu ? "Close" : "Menu"} <span>{menu ? "−" : "+"}</span>
+            {menu ? 'Close' : 'Menu'} <span>{menu ? '−' : '+'}</span>
           </button>
-          <div id="landing-nav-links" className={menu ? "is-open" : ""}>
+          <div id="landing-nav-links" className={menu ? 'is-open' : ''}>
             <a href="#features" onClick={() => M(false)}>
               Features
             </a>
@@ -1441,59 +1270,31 @@ export function Landing() {
             </a>
             <button
               className="theme-toggle"
-              aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
+              aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
               onClick={toggleTheme}
             >
-              {dark ? "Light" : "Dark"}
+              {dark ? 'Light' : 'Dark'}
             </button>
-            <Link
-              href="/download"
-              className="nav-download"
-              onClick={() => M(false)}
-            >
+            <Link href="/download" className="nav-download" onClick={() => M(false)}>
               Download ↗
             </Link>
           </div>
         </nav>
         <main id="top">
-          <section className="new-hero">
-            <div className="hero-kicker">
-              <span>AN INDEPENDENT API WORKSPACE</span>
-              <span>DESKTOP / INDEPENDENT</span>
-            </div>
-            <header className="photo-hero-copy">
-              <h1>Send with intent.</h1>
-              <p>
-                An API workspace for the whole request, from first call to
-                checked response.
-              </p>
-            </header>
-            <div className="hero-bottom">
-              <p>
-                Write the call.
-                <br />
-                Stay with the response.
-              </p>
-              <div className="hero-primary-actions">
-                <Link href="/download" className="round-cta">
-                  <span>Download INTEND</span>
-                  <b>→</b>
-                </Link>
-                <a
-                  href="https://github.com/pskuntal1248/http-client-intend"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hero-github"
-                >
-                  <Github size={14} aria-hidden="true" /> View on GitHub ↗
-                </a>
+          <section className="release-hero">
+            <div>
+              <span className="eyebrow">INTEND 3 / DESKTOP BETA</span>
+              <h1>Send with <br />intent<span>.</span></h1>
+              <p>Build requests, inspect responses and run checks in a local API workspace. Start with a URL or import your collection.</p>
+              <div className="release-links">
+                <Link href="/download">Download INTEND <span aria-hidden="true">↓</span></Link>
+                <a href="#demo">Watch the demo <span aria-hidden="true">↘</span></a>
               </div>
+              <small>macOS · Windows · Linux</small>
             </div>
-            <div className="hero-statement" aria-hidden="true">
-              <span>REQUEST</span>
-              <i>→</i>
-              <span>RESPONSE</span>
-            </div>
+            <a className="workspace-shot" href={dark ? '/landing/work-dark.png' : '/landing/work-light.png'} target="_blank" rel="noopener noreferrer">
+              <img width="1792" height="1288" src={dark ? '/landing/work-dark.png' : '/landing/work-light.png'} alt="INTEND showing a GET request and its JSON response. Open full size in a new tab." />
+            </a>
           </section>
           <section className="product-stage" id="demo">
             <div className="stage-heading">
@@ -1506,7 +1307,7 @@ export function Landing() {
                 </h2>
               </div>
               <p>
-                The actual development UI.
+                A request from start to finish.
                 <br />A local test server. One complete request.
               </p>
             </div>
@@ -1539,53 +1340,43 @@ export function Landing() {
           <ContextSection />
           <ImportSection />
           <CapabilityNotes />
-          <DevelopmentPath />
           <section className="build-section" id="build">
             <div>
-              <span className="eyebrow">STILL TAKING SHAPE</span>
+              <span className="eyebrow">GET STARTED</span>
               <h2>
-                Built deliberately.
+                Your first request
                 <br />
-                <em>Not finished yet.</em>
+                <em>in INTEND.</em>
               </h2>
-              <p>
-                Download the existing v2 JavaFX release, or follow the next
-                workspace in development. The recordings above show the
-                development interface, not the released installer.
-              </p>
+              <p>Open the sample request, check the destination, then select Send to inspect the JSON response.</p>
               <div className="release-actions">
-                <Link href="/download">Download v2 →</Link>
+                <Link href="/download">Choose a download →</Link>
                 <Link href="/docs">Read the docs ↗</Link>
                 <TextLink href="https://github.com/pskuntal1248/http-client-intend">
                   View on GitHub ↗
                 </TextLink>
               </div>
-              <small className="repo-note">
-                The repository may describe an earlier version.
-              </small>
+              <small className="repo-note">The recordings show a development build.</small>
             </div>
             <div className="questions">
               {[
                 [
-                  "Can I install this version?",
-                  "The Download page offers the existing v2 JavaFX release. The new Tauri workspace shown above is in development and is not an installable release yet.",
+                  'Can I install this version?',
+                  'Choose the desktop beta to test the new workspace, or use the stable v2 release. Back up existing projects before testing.',
                 ],
                 [
-                  "Does local mean offline?",
-                  "Workspace data is local. Sending an API request contacts its destination, and using a remote model contacts your configured provider.",
+                  'Does local mean offline?',
+                  'Workspace data is local. Sending an API request contacts its destination, and using a remote model contacts your configured provider.',
                 ],
                 [
-                  "What is coming next?",
-                  "The Java migration, deeper response tools and outbound AI-context review remain planned or prototype work. They are not presented here as completed features.",
+                  'Do I need an API key?',
+                  'The sample works without a key. For a protected API or hosted AI model, use credentials from your provider.',
                 ],
               ].map(([q, a], i) => (
                 <article key={q}>
-                  <button
-                    aria-expanded={faq === i}
-                    onClick={() => F(faq === i ? -1 : i)}
-                  >
+                  <button aria-expanded={faq === i} onClick={() => F(faq === i ? -1 : i)}>
                     {q}
-                    <span>{faq === i ? "−" : "+"}</span>
+                    <span>{faq === i ? '−' : '+'}</span>
                   </button>
                   {faq === i && <p>{a}</p>}
                 </article>

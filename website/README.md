@@ -25,7 +25,7 @@ The build uses webpack and one build worker to keep memory use bounded. Document
 
 - Original `public/logo.png`, unchanged, and existing brand name.
 - Download, Docs and GitHub actions from the previous site.
-- Existing v2.0.0 GitHub release asset URLs for macOS, Windows and Linux. These are the old JavaFX release, not a new Tauri installer.
+- Desktop beta installers and checksums on GitHub Releases, with stable v2 downloads kept separately.
 - Existing documentation content and search.
 
 ## New design

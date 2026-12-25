@@ -267,3 +267,19 @@
     white-space: nowrap;
   }
 }
+
+.download-site .download-header { padding: 12px 0 24px; }
+.download-site .download-header h1 { font-family:'Space Grotesk',sans-serif; letter-spacing:-.06em; margin-bottom:14px; }
+.download-site .download-header .hero-kicker { margin-bottom:24px; }
+.download-site .download-header p { max-width:64ch; }
+.download-site .platform-grid { margin:28px 0 0; }
+.download-site .platform-card h2 { margin-top:12px; }
+.download-site .platform-card > p { min-height:0; }
+.download-site .platform-files { margin:16px 0; }
+.download-site .platform-files a { border-radius:4px; font: 500 14px 'Space Grotesk',sans-serif; }
+.download-site .platform-card[data-current=true] .platform-files a { background:#cf2623; color:white !important; }
+.download-site .platform-card[data-current=true] .platform-files a:hover { background:#b41b19; }
+.platform-card summary { font-size:13px; cursor:pointer; color:var(--ds-ink-2); }
+.platform-card details a { display:block; margin:10px 0; font-size:12px; text-decoration:underline; overflow-wrap:anywhere; }
+.verification { display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; font-size:13px; margin:18px 0 60px; }
+.verification a:hover { text-decoration:underline; }

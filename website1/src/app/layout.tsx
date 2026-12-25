@@ -1,17 +1,17 @@
-import type { Metadata } from "next";
-import "@fontsource/space-grotesk/300.css";
-import "@fontsource/space-grotesk/400.css";
-import "@fontsource/space-grotesk/500.css";
-import "@fontsource/space-grotesk/600.css";
-import "@fontsource/space-grotesk/700.css";
-import "./globals.css";
-import { ThemeProvider } from "@/components/theme-provider";
+import type { Metadata } from 'next';
+import '@fontsource/space-grotesk/300.css';
+import '@fontsource/space-grotesk/400.css';
+import '@fontsource/space-grotesk/500.css';
+import '@fontsource/space-grotesk/600.css';
+import '@fontsource/space-grotesk/700.css';
+import './globals.css';
+import { ThemeProvider } from '@/components/theme-provider';
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://intend-1.vercel.app"),
-  title: "INTEND | The API workspace",
+  metadataBase: new URL('https://intend-1.vercel.app'),
+  title: 'INTEND | The API workspace',
   description:
-    "Make the call. Keep the context. Download the existing INTEND release and explore the next API workspace in development.",
+    'Build and test API requests in a local workspace for macOS, Windows and Linux. Import collections, inspect JSON and run checks.',
 };
 
 export default function RootLayout({
@@ -39,9 +39,7 @@ export default function RootLayout({
         />
         */}
       </head>
-      <body
-        className="font-sans antialiased bg-background text-foreground transition-colors duration-300"
-      >
+      <body className="font-sans antialiased bg-background text-foreground transition-colors duration-300">
         <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>
