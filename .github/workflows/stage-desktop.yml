@@ -1,0 +1,54 @@
+name: Stage desktop beta
+on:
+  push:
+    branches: [intend-release-preview]
+    paths: [.github/preview-run]
+permissions:
+  actions: read
+  contents: write
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check build provenance
+        id: source
+        run: |
+          run=$(cat .github/preview-run)
+          [[ "$run" =~ ^[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" > "$RUNNER_TEMP/run.json"
+          jq -e '.head_branch == "intend-release-preview" and .path == ".github/workflows/preview.yml" and .event == "push"' "$RUNNER_TEMP/run.json"
+          sha=$(jq -r .head_sha "$RUNNER_TEMP/run.json")
+          git merge-base --is-ancestor "$sha" HEAD
+          git diff --exit-code "$sha" HEAD -- desktop .mvn mvnw mvnw.cmd .github/workflows/preview.yml
+          gh run watch "$run" --exit-status --interval 20 --compact
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.source.outputs.run }}
+          path: installers
+          pattern: intend-*
+      - name: Check installers and prepare draft
+        run: |
+          version=$(jq -r .version desktop/src-tauri/tauri.conf.json)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+-beta\.[0-9]+$ ]]
+          mkdir publish
+          cp installers/intend-Linux/deb/*.deb "publish/INTEND-$version-linux-amd64.deb"
+          cp installers/intend-macOS/dmg/*.dmg "publish/INTEND-$version-mac-arm64.dmg"
+          cp installers/intend-Windows/nsis/*.exe "publish/INTEND-$version-windows-x64.exe"
+          dpkg-deb -x publish/*.deb "$RUNNER_TEMP/linux"
+          test -x "$RUNNER_TEMP/linux/usr/bin/intend-desktop"
+          test -x "$RUNNER_TEMP/linux/usr/lib/INTEND/java/runtime/bin/java"
+          test -s "$RUNNER_TEMP/linux/usr/lib/INTEND/java/intend-runtime.jar"
+          file publish/*.exe | grep 'PE32'
+          7z t publish/*.dmg >/dev/null
+          (cd publish && sha256sum INTEND-* > SHA256SUMS.txt && sha256sum -c SHA256SUMS.txt)
+          gh release create "desktop-$version" --draft --prerelease --target "$GITHUB_SHA" \
+            --title "INTEND $version" --notes-file .github/desktop-beta.md publish/*
