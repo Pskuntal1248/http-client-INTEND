@@ -48,17 +48,24 @@ jobs:
       - run: npm test
       - run: npm run desktop:build -- --bundles ${{ matrix.format }}
       - name: Verify bundled Java workspace
+        timeout-minutes: 2
         shell: python
         run: |
           import subprocess, json, os, tempfile, pathlib
           target = pathlib.Path('java-backend/target').resolve()
           java = target / 'runtime/bin' / ('java.exe' if os.name == 'nt' else 'java')
           with tempfile.TemporaryDirectory() as tmp:
-              frame = json.dumps(dict(id='smoke', command='load_workspace', args={})) + '\n'
-              result = subprocess.run([java, '-jar', target / 'intend-runtime.jar'],
+              frame = json.dumps(dict(id=1, command='load_workspace', args={})) + '\n'
+              with subprocess.Popen([java, '-jar', target / 'intend-runtime.jar'],
                   env=dict(os.environ, INTEND_DATA=os.path.realpath(tmp)),
-                  input=frame, capture_output=True, text=True, timeout=30, check=True)
-              assert 'sessionToken' in result.stdout and '"workspace"' in result.stdout
+                  stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True) as child:
+                  child.stdin.write(frame)
+                  child.stdin.flush()
+                  response = json.loads(child.stdout.readline())
+                  child.stdin.close()
+                  child.wait(timeout=15)
+                  assert response['ok'] and response['value']['workspace']['version'] == 1
+                  assert response['value']['sessionToken']
       - uses: actions/upload-artifact@v4
         with:
           name: intend-${{ runner.os }}
