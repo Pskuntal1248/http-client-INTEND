@@ -293,8 +293,19 @@ final class GitImport {
     for (int attempt = 0; attempt < 20; attempt++) {
       if (!Files.exists(dir, LinkOption.NOFOLLOW_LINKS)) return;
       try (var walk = Files.walk(dir)) {
-        for (Path path : walk.sorted(Comparator.reverseOrder()).toList())
-          Files.deleteIfExists(path);
+        for (Path path : walk.sorted(Comparator.reverseOrder()).toList()) {
+          try {
+            Files.deleteIfExists(path);
+          } catch (AccessDeniedException denied) {
+            // Git pack files in this managed clone can be read-only on Windows.
+            if (java.io.File.separatorChar != '\\' ||
+                !Files.isRegularFile(path, LinkOption.NOFOLLOW_LINKS) ||
+                !Boolean.TRUE.equals(Files.getAttribute(path, "dos:readonly", LinkOption.NOFOLLOW_LINKS)))
+              throw denied;
+            Files.setAttribute(path, "dos:readonly", false, LinkOption.NOFOLLOW_LINKS);
+            Files.deleteIfExists(path);
+          }
+        }
       } catch (Exception error) {
         last = error;
       }

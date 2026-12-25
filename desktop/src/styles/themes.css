@@ -237,7 +237,7 @@
   color: #18181b;
   background: #e4e4e7;
 }
-:root[data-theme='light']:not([data-custom-appearance='true']) .primary,
+:root[data-theme='light']:not([data-custom-appearance='true']) .primary:where(:not(.collection-primary-actions *, .workbench-start *, .agent-composer *)),
 :root[data-theme='light']:not([data-custom-appearance='true']) .request-url .send {
   color: #fff;
 }

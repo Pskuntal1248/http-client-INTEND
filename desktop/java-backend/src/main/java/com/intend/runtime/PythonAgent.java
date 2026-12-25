@@ -8,6 +8,15 @@ import java.util.concurrent.*;
 /** Launches the local Python agent orchestration layer for one chat step. The layer is read-only: no network, secrets, files or project code. Java owns transport, per-turn review and execution. */
 final class PythonAgent {
 
+  static ProcessBuilder interpreter(String code) {
+    if (java.io.File.separatorChar != '\\') return new ProcessBuilder("python3", "-I", "-c", code);
+    // Windows reconstructs argv from a command line. Keep quotes and newlines in
+    // the bundled script out of argv. Request data travels exclusively on stdin.
+    String encoded = java.util.Base64.getEncoder().encodeToString(code.getBytes(StandardCharsets.UTF_8));
+    return new ProcessBuilder("python.exe", "-I", "-X", "utf8", "-c",
+      "import base64;exec(base64.b64decode('" + encoded + "'))");
+  }
+
   static JsonNode investigateReport(String report) throws Exception {
     ObjectNode input = Json.obj().put("sourceTreeAnalysis", report).put("task", "project");
     ObjectNode call = Json.obj().put("id", "local-project").put("type", "function");
@@ -24,7 +33,7 @@ final class PythonAgent {
       Json.require(in != null, "Python agent layer missing");
       code = new String(in.readAllBytes(), StandardCharsets.UTF_8);
     }
-    Process p = new ProcessBuilder("python3", "-I", "-c", code)
+    Process p = PythonAgent.interpreter(code)
       .redirectError(ProcessBuilder.Redirect.DISCARD)
       .start();
     try {

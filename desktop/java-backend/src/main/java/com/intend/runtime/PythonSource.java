@@ -146,7 +146,7 @@ final class PythonSource {
       Json.require(in != null, "Python source layer missing");
       code = new String(in.readAllBytes(), StandardCharsets.UTF_8);
     }
-    Process p = new ProcessBuilder("python3", "-I", "-c", code)
+    Process p = PythonAgent.interpreter(code)
       .redirectError(ProcessBuilder.Redirect.DISCARD)
       .start();
     try {

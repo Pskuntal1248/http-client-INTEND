@@ -20,7 +20,8 @@ class GitMergeTest {
 
   void setup() throws Exception {
     repo = temp.resolve("repo");
-    Files.createDirectory(repo);
+    // Match GitWorkspace.link even when the Windows temp directory has an 8.3 alias.
+    repo = Files.createDirectory(repo).toRealPath();
     gw = new GitWorkspace();
     id = Json.text(gw.link(repo.toString()), "rootId");
     gw.init(id);
