@@ -800,3 +800,27 @@
 .collection-context-menu .request-delete-action {
   color: var(--http-delete);
 }
+
+.protocol-cards strong, .draft-shortcuts button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.app-shell .workbench-empty > .workbench-start { width: 100%; max-width: 540px; }
+.draft-shortcuts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%,200px), 1fr));
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.app-shell .draft-shortcuts button {
+  justify-content: flex-start;
+  background: var(--workbench-well);
+  border: 1px solid var(--workbench-border);
+  padding: 11px 14px;
+  font-size: 13px;
+}
+.app-shell .draft-shortcuts button:hover {
+  border-color: var(--workbench-focus);
+  background: var(--workbench-surface);
+}

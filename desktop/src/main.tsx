@@ -543,6 +543,21 @@ function storedPaneSize(key: string, fallback: number, min: number, max: number)
   return raw && Number.isFinite(value) ? Math.max(min, Math.min(max, value)) : fallback;
 }
 
+const requestKinds = [
+                  { id: 'http', name: 'HTTP', description: 'Requests and responses' },
+                  { id: 'graphql', name: 'GraphQL', description: 'Queries and mutations' },
+                  {
+                    id: 'sse',
+                    name: 'Server-sent events',
+                    description: 'Receive a live event stream',
+                  },
+                  { id: 'websocket', name: 'WebSocket', description: 'Send and receive messages' },
+                  { id: 'grpc', name: 'gRPC', description: 'Services and streams' },
+                  { id: 'socketio', name: 'Socket.IO', description: 'Named events and rooms' },
+                  { id: 'mqtt', name: 'MQTT', description: 'Publish and subscribe' },
+                  { id: 'ai', name: 'AI', description: 'Review a model request' },
+                ] as const;
+
 function App() {
   const [sourceSelectionReview, setSourceSelectionReview] = useState<{
     data: string;
@@ -1467,7 +1482,7 @@ function App() {
     setModal('new');
   };
   const [newCollection, setNewCollection] = useState('My collection');
-  const createRequest = (protocol: ApiRequest['protocol']) => {
+  const createRequest = (protocol: ApiRequest['protocol'], collection = newCollection) => {
     if (projectTransition.current || !loaded || loadError) {
       setNotice(
         'The workspace is not available. Connect the development gateway or resolve the workspace load error before creating a request.',
@@ -1475,7 +1490,7 @@ function App() {
       return;
     }
     const r = {
-      ...blankRequest(newCollection),
+      ...blankRequest(collection),
       protocol,
       ...(protocol === 'ai'
         ? { url: localAiEndpoint, ai: { provider: 'custom', model: '', system: '', maxOutputTokens: 1200 } }
@@ -1484,6 +1499,13 @@ function App() {
     change((w) => ({ ...w, requests: [...w.requests, r] }));
     setPanel('Collections');
     setSourceSelected('');
+    setSearch('');
+    setProtocolFilter('all');
+    setCollapsed(previous => {
+      const next = new Set(previous);
+      next.delete(collection);
+      return next;
+    });
     select(r.id);
     focusRequestUrl.current = true;
     const tab = defaultRequestTab(protocol);
@@ -3558,29 +3580,14 @@ function App() {
               </p>
             )}
             <div className="protocol-cards">
-              {(
-                [
-                  { id: 'http', name: 'HTTP', description: 'Requests and responses' },
-                  { id: 'graphql', name: 'GraphQL', description: 'Queries and mutations' },
-                  {
-                    id: 'sse',
-                    name: 'Server-sent events',
-                    description: 'Receive a live event stream',
-                  },
-                  { id: 'websocket', name: 'WebSocket', description: 'Send and receive messages' },
-                  { id: 'grpc', name: 'gRPC', description: 'Services and streams' },
-                  { id: 'socketio', name: 'Socket.IO', description: 'Named events and rooms' },
-                  { id: 'mqtt', name: 'MQTT', description: 'Publish and subscribe' },
-                  { id: 'ai', name: 'AI', description: 'Review a model request' },
-                ] as const
-              ).map((p) => (
+              {requestKinds.map((p) => (
                 <button
                   key={p.id}
                   aria-pressed={newProtocol === p.id}
                   className={newProtocol === p.id ? 'selected' : ''}
                   onClick={() => setNewProtocol(p.id)}
                 >
-                  <strong data-protocol={p.id === 'http' ? undefined : p.id}>{p.name}</strong>
+                  <strong data-protocol={p.id === 'http' ? undefined : p.id}><ProtocolMark protocol={p.id} /> {p.name}</strong>
                   <span>{p.description}</span>
                 </button>
               ))}
@@ -7643,12 +7650,22 @@ function App() {
                 <p>
                   {workspace.requests.length
                     ? 'Choose a request from Collections, or create a new one.'
-                    : 'Enter an API URL to send a request, or import a collection you already use.'}
+                    : 'Choose a protocol to open a draft in My collection.'}
                 </p>
+                {!workspace.requests.length && (
+                  <div className="draft-shortcuts">
+                    {requestKinds.map(kind => (
+                      <button key={kind.id} title={kind.description} data-protocol={kind.id}
+                        onClick={() => createRequest(kind.id, 'My collection')}>
+                        <ProtocolMark protocol={kind.id} />{kind.name}
+                      </button>
+                    ))}
+                  </div>
+                )}
                 <div className="workbench-empty-actions">
-                  <button className="primary" onClick={() => add()}>
+                  {!!workspace.requests.length && <button className="primary" onClick={() => add()}>
                     <Plus size={15} aria-hidden="true" /> Create a request
-                  </button>
+                  </button>}
                   <button onClick={openImport}>
                     <ArrowDownToLine size={15} aria-hidden="true" /> Import workspace
                   </button>

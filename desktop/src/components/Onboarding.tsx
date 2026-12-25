@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ArrowDownToLine, ArrowRight, Code2, Github, Play } from 'lucide-react';
+import { importFormats } from './WorkspaceMarks';
 import { IdentityMark } from './OAuthPreset';
 import { command } from '../lib/bridge';
 import { QUICKSTART_URL } from '../lib/onboarding';
@@ -20,13 +21,13 @@ const tasks = [
     action: 'example',
     icon: Play,
     title: 'Send a sample request',
-    detail: 'Send a GET to a public test API, inspect the JSON response, and save your request.',
+    detail: 'Select Send in the editor to fetch a public JSON example.',
   },
   {
     action: 'request',
     icon: Code2,
     title: 'Start from scratch',
-    detail: 'Use your own endpoint. Start with HTTP, GraphQL, or another protocol.',
+    detail: 'Choose a protocol and enter your endpoint.',
   },
   {
     action: 'import',
@@ -206,7 +207,7 @@ export function Onboarding({
           </h1>
           <p id={descriptionId} className="onboarding-description">
             {screen === 'welcome'
-              ? 'Create a request, import a collection, or try a sample in your local workspace.'
+              ? 'Your requests stay on this device. No account required.'
               : 'Review the sign-in link, complete sign-in in your browser, then return to INTEND.'}
           </p>
 
@@ -221,17 +222,20 @@ export function Onboarding({
                     disabled={busy !== null}
                     onClick={() => void choose(action)}
                   >
-                    <Icon aria-hidden="true" size={20} />
-                    <span className="onboarding-task-title">{title}</span>
-                    <span className="onboarding-task-detail">{detail}</span>
-                    {action === 'example' && (
-                      <>
-                        <code className="onboarding-endpoint">GET {QUICKSTART_URL}</code>
-                        <span className="onboarding-open-example">
-                          Open example <ArrowRight aria-hidden="true" size={15} />
+                    <Icon aria-hidden="true" size={18} />
+                    <span className="task-copy">
+                      <span className="onboarding-task-title">{title}</span>
+                      <span className="onboarding-task-detail">{detail}</span>
+                      {action === 'example' && <code className="onboarding-endpoint"><b>GET</b> {QUICKSTART_URL}</code>}
+                      {action === 'import' && (
+                        <span className="task-formats" aria-hidden="true">
+                          {(['postman', 'insomnia', 'openapi', 'curl'] as const).map(key => (
+                            <i key={key} style={{ maskImage: 'url("' + importFormats[key].mark + '")' }} />
+                          ))}
                         </span>
-                      </>
-                    )}
+                      )}
+                    </span>
+                    <ArrowRight aria-hidden="true" size={16} />
                   </button>
                 ))}
               </div>
@@ -258,13 +262,13 @@ export function Onboarding({
                   </>
                 )}
               </div>
-              <p className="onboarding-account-status" role="status">
+              <p hidden={account === 'unavailable' && !connected} className="onboarding-account-status" role="status">
                 {connected
                   ? 'You’re signed in. Your workspace stays local.'
                   : account === 'checking'
                     ? 'Checking sign-in availability…'
                     : account === 'unavailable'
-                      ? 'Account sign-in is unavailable in this setup.'
+                      ? 'Working locally'
                       : 'You can sign in later from Account. Signing in keeps your workspace local.'}
               </p>
             </>
@@ -284,7 +288,7 @@ export function Onboarding({
                 </div>
               )}
               {connected && (
-                <p className="onboarding-account-status" role="status">
+                <p hidden={account === 'unavailable' && !connected} className="onboarding-account-status" role="status">
                   Account connected. No workspace upload or repository authorization occurred
                   through sign-in.
                 </p>

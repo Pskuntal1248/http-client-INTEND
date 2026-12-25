@@ -419,3 +419,41 @@
   min-height: 33px;
   font-size: 11px;
 }
+
+.onboarding-dialog .onboarding-title:focus { outline: none; }
+.onboarding-welcome .onboarding-content { padding: 20px 26px; }
+.onboarding-welcome .onboarding-title { font-size: 26px; margin: 0 0 6px; }
+.onboarding-welcome .onboarding-description { margin-bottom: 18px; }
+.onboarding-welcome .onboarding-tasks { grid-template-columns: minmax(0,1fr); }
+.onboarding-welcome button.onboarding-task {
+  display: grid;
+  grid-template-columns: 20px minmax(0,1fr) 16px;
+  align-items: center;
+  padding: 14px 16px;
+  gap: 14px;
+  background: var(--workbench-well);
+  border: 1px solid var(--workbench-border);
+  color: var(--workbench-ink);
+}
+.onboarding-welcome button.onboarding-task:hover,
+.onboarding-welcome button.onboarding-task:focus-visible {
+  border-color: var(--workbench-focus);
+  background: var(--workbench-surface);
+}
+.task-copy { display: grid; gap: 4px; }
+.task-copy .onboarding-task-title { font-size: 14px; }
+.task-copy .onboarding-task-detail { font-size: 12px; line-height: 1.5; }
+.task-copy .onboarding-endpoint { padding: 0; border: 0; }
+.task-copy .onboarding-endpoint b { color: #48aa80; }
+.task-formats { display: flex; gap: 8px; margin-top: 3px; }
+.task-formats i, .protocol-symbol {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  flex: none;
+  mask: center / contain no-repeat;
+  background: currentColor;
+}
+.task-formats i:first-child { color: #ff6c37; }
+.task-formats i:nth-child(2) { color: #9878ef; }
+.task-formats i:nth-child(3) { color: #71a640; }

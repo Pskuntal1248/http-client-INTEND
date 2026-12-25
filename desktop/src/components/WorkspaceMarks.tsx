@@ -29,7 +29,16 @@ const marks = {
   mqtt: Radio,
 };
 
+// Simple Icons (CC0). Render the original silhouettes in the workspace palette.
+const brandMarks: Partial<Record<ApiRequest['protocol'], string>> = {
+  graphql: new URL('../assets/graphql.svg', import.meta.url).href,
+  socketio: new URL('../assets/socketdotio.svg', import.meta.url).href,
+  mqtt: new URL('../assets/mqtt.svg', import.meta.url).href,
+};
+
 export function ProtocolMark({ protocol }: { protocol: ApiRequest['protocol'] }) {
+  const brand = brandMarks[protocol];
+  if (brand) return <i className="protocol-symbol" data-protocol={protocol} aria-hidden="true" style={{ maskImage: 'url("' + brand + '")' }} />;
   const Icon = marks[protocol];
   return (
     <Icon size={13} aria-hidden="true" data-protocol={protocol === 'http' ? undefined : protocol} />
